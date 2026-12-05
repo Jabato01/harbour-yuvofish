@@ -1,7 +1,7 @@
 Name:       harbour-yuvofish
 Summary:    YuvoFish, an unofficial Yuvomi family planner client
 Version:    0.1.0
-Release:    2
+Release:    3
 License:    MIT
 URL:        https://github.com/Jabato01/harbour-yuvofish
 Source0:    %{name}-%{version}.tar.bz2
@@ -32,7 +32,11 @@ Categories:
  - Calendar
 Custom:
   Repo: https://github.com/Jabato01/harbour-yuvofish
-Icon: https://raw.githubusercontent.com/Jabato01/harbour-yuvofish/main/icons/172x172/harbour-yuvofish.png
+PackageIcon: https://raw.githubusercontent.com/Jabato01/harbour-yuvofish/main/icons/harbour-yuvofish.svg
+AIRating: V
+AINote: Written almost entirely by an AI coding assistant, tested on a device
+Links:
+  Bugtracker: https://github.com/Jabato01/harbour-yuvofish/issues
 %endif
 
 %prep
