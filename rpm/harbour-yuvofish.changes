@@ -1,3 +1,13 @@
+* Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-5
+- Security: only the own server and local schemes are fetched; ftp:// and
+  other network schemes from server data are blocked too.
+- Security: password fields in forms (profile, users, guests) are marked
+  as sensitive, so the keyboard does not learn them.
+- Downloads give up when nothing arrives for 45 seconds.
+- tools/nettest: 24 checks (an ftp:// image is not fetched).
+- Self-test also deletes the next occurrence of a completed repeating task
+  and the pantry product catalogue entries it creates.
+
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-4
 - Fix 25 forms the server refused: health (measurement keys, visibility),
   split expenses (amounts as text, title, frequency), documents, inventory,

@@ -37,6 +37,11 @@ Page {
         devices: "no create"
     })
     // Sub-sections tested inside their parent's test record.
+    // Records the server makes alongside (a pantry item's product in the
+    // product catalogue): deleted after the record itself.
+    readonly property var alsoDelete: ({
+        pantry: { key: "product_id", path: "/api/v1/pantry/products/{v}" }
+    })
     readonly property var childOf: ({
         inventoryServiceLog: "inventory", budgetSubcategories: "budgetCategories",
         medicationSchedules: "medications", medicationLogs: "medications",
@@ -156,6 +161,19 @@ Page {
             var p = { parent: parentId }
             Api.post(Util.fillPath(cfg.create, p), body, function (d) {
                 var id = idFrom(cfg, d, body)
+                var extra = [], also = page.alsoDelete[name]
+                var note = function (answer) {
+                    var r = Util.unwrap(answer)
+                    if (r && r.item) r = r.item
+                    if (also && r && r[also.key] !== undefined && r[also.key] !== null && extra.indexOf(r[also.key]) < 0) extra.push(r[also.key])
+                }
+                note(d)
+                var cleanExtra = function () {
+                    if (!extra.length) { next(); return }
+                    var v = extra.shift()
+                    Api.del(also.path.replace("{v}", encodeURIComponent(v)), null, function () { log("PASS", label + ": " + also.key + " deleted"); cleanExtra() },
+                            function (msg, status) { log("FAIL", label + ": " + also.key + " stays → " + status + " " + msg); cleanExtra() })
+                }
                 var afterId = function (id) {
                     if (id === null || id === undefined) { log("FAIL", label + ": created, but no id came back (check for a leftover)"); next(); return }
                     log("PASS", label + ": create")
@@ -163,7 +181,7 @@ Page {
                     p2[cfg.idField || "id"] = id
                     var remove = function () {
                         if (!cfg.remove) { log("FAIL", label + ": created, but cannot be deleted"); next(); return }
-                        Api.del(Util.fillPath(cfg.remove, p2), null, function () { log("PASS", label + ": delete"); next() },
+                        Api.del(Util.fillPath(cfg.remove, p2), null, function () { log("PASS", label + ": delete"); cleanExtra() },
                                 function (msg, status) {
                             // 409: a server rule keeps it (history, last one left);
                             // archive it when the collection can.
@@ -192,8 +210,8 @@ Page {
                         var sendEdit = function (record) {
                             // as the app's edit dialog does: keepOnUpdate fields come from the record
                             ub = runner.updateBody(cfg, record, ub)
-                            Api.call(cfg.update.method || "PUT", Util.fillPath(cfg.update.path, p2), ub, function () {
-                                log("PASS", label + ": edit"); children()
+                            Api.call(cfg.update.method || "PUT", Util.fillPath(cfg.update.path, p2), ub, function (ans) {
+                                note(ans); log("PASS", label + ": edit"); children()
                             }, function (msg, status) { log("FAIL", label + ": edit → " + status + " " + msg); children() })
                         }
                         if (!cfg.keepOnUpdate) sendEdit(null)
@@ -247,9 +265,25 @@ Page {
                 var t = Util.unwrap(d)
                 if (!t || !t.id) { log("FAIL", "Task" + ": no id"); next(); return }
                 log("PASS", "Task" + ": create")
+                // Completing a repeating task makes the server create the next
+                // occurrence: delete that one too.
+                var followUps = function () {
+                    Api.get("/api/v1/tasks", null, function (d) {
+                        var rows = Util.listOf(d), left = []
+                        for (var i = 0; i < rows.length; i++)
+                            if (String(rows[i].title || "").indexOf(mark) === 0) left.push(rows[i].id)
+                        var one = function () {
+                            if (!left.length) { next(); return }
+                            var id = left.shift()
+                            Api.del("/api/v1/tasks/" + id, null, function () { log("PASS", "Task" + ": next occurrence deleted"); one() },
+                                    function (msg, status) { log("FAIL", "Task" + ": next occurrence stays → " + status + " " + msg); one() })
+                        }
+                        one()
+                    }, function (msg, status) { log("FAIL", "Task" + ": list → " + status + " " + msg); next() })
+                }
                 var finish = function () {
-                    Api.del("/api/v1/tasks/" + t.id, null, function () { log("PASS", "Task" + ": delete"); next() },
-                            function (msg, status) { log("FAIL", "Task" + ": delete → " + status + " " + msg); next() })
+                    Api.del("/api/v1/tasks/" + t.id, null, function () { log("PASS", "Task" + ": delete"); followUps() },
+                            function (msg, status) { log("FAIL", "Task" + ": delete → " + status + " " + msg); followUps() })
                 }
                 Api.put("/api/v1/tasks/" + t.id, { title: mark + " task (edited)", description: "x", priority: "high", due_date: day,
                             due_time: "10:00", assigned_to: [Api.me.id], tags: ["test"], points: 1, visibility: "private",

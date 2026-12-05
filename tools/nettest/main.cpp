@@ -121,6 +121,8 @@ static void phase1(QJSEngine &js, YuvomiClient &client)
     check(a.status == 0 && a.seen.isEmpty(), "the same server under another name is blocked", describe(a));
     a = viaImageManager(kOtherHttp + QStringLiteral("/image.png"));
     check(a.status == 0 && a.seen.isEmpty(), "an image from another host is not fetched", describe(a));
+    a = viaImageManager(QStringLiteral("ftp://127.0.0.1:18446/image.png"));
+    check(a.status == 0 && a.error.contains(QStringLiteral("blocked")), "an ftp:// image is not fetched", describe(a));
     a = viaImageManager(kOwn + QStringLiteral("/api/v1/recipes/1/image"));
     check(a.status == 200 && a.seen.value(QStringLiteral("auth")).toBool(), "image from own server gets the token", describe(a));
 

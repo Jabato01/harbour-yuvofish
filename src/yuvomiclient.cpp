@@ -346,6 +346,13 @@ void YuvomiClient::download(const QString &path, const QString &fileName, const 
     m_replies.append(reply);
     ++m_pending;
     emit pendingChanged();
+    // A large download (a backup) may take long: give up only when nothing
+    // has arrived for a while.
+    QTimer *stall = new QTimer(reply);
+    stall->setSingleShot(true);
+    connect(stall, &QTimer::timeout, reply, &QNetworkReply::abort);
+    connect(reply, &QNetworkReply::downloadProgress, stall, [stall]() { stall->start(kTimeoutMs); });
+    stall->start(kTimeoutMs);
     QJSValue cb = callback;
     connect(reply, &QNetworkReply::finished, this, [this, reply, fileName, cb]() mutable {
         m_replies.removeAll(reply);

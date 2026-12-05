@@ -70,7 +70,7 @@ For a server on your own network with a self-signed certificate, switch on
 - **Signing out with an API token revokes it** on the server when the token may
   do so (an administrator token); otherwise the app says to revoke it in the
   web app.
-- These protections are checked on a device by `tools/nettest` (23 checks).
+- These protections are checked on a device by `tools/nettest` (24 checks).
 - Downloads (attachments, database backups) go to `~/Downloads`, where other
   apps can read them; delete backups you no longer need.
 
@@ -84,7 +84,7 @@ Download the RPM for your device from the
 the emulator) and install it with the Sailfish file manager, or:
 
 ```bash
-pkcon install-local harbour-yuvofish-0.1.0-4.aarch64.rpm
+pkcon install-local harbour-yuvofish-0.1.0-5.aarch64.rpm
 ```
 
 Check the download against `SHA256SUMS`. Inclusion in
@@ -199,7 +199,7 @@ Redraws the PNG icons.
 
 1. The repository is <https://github.com/Jabato01/harbour-yuvofish>; the spec points there.
 2. Update `Version` or `Release` in the spec and add an entry to `rpm/harbour-yuvofish.changes`.
-3. Tag the release (`git tag v0.1.0-4`), build the RPMs for all architectures and attach
+3. Tag the release (`git tag v0.1.0-5`), build the RPMs for all architectures and attach
    them to a GitHub release.
 4. **Sailfish:Chum**: submit the package to the
    [Chum community repository](https://github.com/sailfishos-chum/main); the spec already

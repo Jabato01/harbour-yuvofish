@@ -64,11 +64,15 @@ QNetworkReply *YuvomiNetworkManager::createRequest(Operation op, const QNetworkR
                                                    QIODevice *outgoingData)
 {
     NetworkSettings *s = NetworkSettings::instance();
-    const QString scheme = request.url().scheme();
+    const QString scheme = request.url().scheme().toLower();
     // The app talks to one server only. Anything else on the network (an
     // avatar or picture hosted elsewhere, a link in a record) is not fetched:
-    // it would tell that host who opened what, and from where.
-    if ((scheme == QLatin1String("http") || scheme == QLatin1String("https")) && !s->isServerUrl(request.url())) {
+    // it would tell that host who opened what, and from where. Only local
+    // schemes pass besides the own server: ftp:// and any other network
+    // scheme Qt may know are blocked as well.
+    const bool local = scheme == QLatin1String("file") || scheme == QLatin1String("qrc")
+            || scheme == QLatin1String("data") || scheme.isEmpty();
+    if (!local && !s->isServerUrl(request.url())) {
         QNetworkRequest blocked(request);
         blocked.setUrl(QUrl(QStringLiteral("blocked:other-host")));
         return QNetworkAccessManager::createRequest(op, blocked, outgoingData);

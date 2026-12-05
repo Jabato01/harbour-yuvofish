@@ -74,7 +74,7 @@ Para un servidor de tu red local con certificado autofirmado, activa
 - **Cerrar la sesión con un token de API lo revoca** en el servidor cuando el
   token puede hacerlo (un token de administrador); si no, la app indica que lo
   revoques desde la web.
-- Estas protecciones se comprueban en un dispositivo con `tools/nettest` (23 comprobaciones).
+- Estas protecciones se comprueban en un dispositivo con `tools/nettest` (24 comprobaciones).
 - Las descargas (adjuntos, copias de la base de datos) van a `~/Downloads`, donde
   otras apps pueden leerlas; borra las copias que ya no necesites.
 
@@ -88,7 +88,7 @@ Descarga la RPM de tu dispositivo de la
 antiguos, `i486` para el emulador) e instálala con el gestor de archivos de Sailfish o con:
 
 ```bash
-pkcon install-local harbour-yuvofish-0.1.0-4.aarch64.rpm
+pkcon install-local harbour-yuvofish-0.1.0-5.aarch64.rpm
 ```
 
 Comprueba la descarga con `SHA256SUMS`. También se ha pedido su inclusión en
@@ -203,7 +203,7 @@ Vuelve a dibujar los iconos PNG.
 
 1. El repositorio es <https://github.com/Jabato01/harbour-yuvofish>; el spec apunta ahí.
 2. Actualiza `Version` o `Release` en el spec y añade una entrada a `rpm/harbour-yuvofish.changes`.
-3. Etiqueta la versión (`git tag v0.1.0-4`), compila las RPM para todas las
+3. Etiqueta la versión (`git tag v0.1.0-5`), compila las RPM para todas las
    arquitecturas y adjúntalas a una release de GitHub.
 4. **Sailfish:Chum**: pide la inclusión del paquete en el
    [repositorio comunitario Chum](https://github.com/sailfishos-chum/main); el spec ya

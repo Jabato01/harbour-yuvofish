@@ -64,6 +64,8 @@ Item {
             echoMode: root.field.type === "password" ? TextInput.Password : TextInput.Normal
             inputMethodHints: {
                 switch (root.field.type) {
+                // not learnt by the keyboard's word prediction
+                case "password": return Qt.ImhSensitiveData | Qt.ImhNoPredictiveText | Qt.ImhNoAutoUppercase
                 case "number": case "money": case "cents": case "decimal": return Qt.ImhFormattedNumbersOnly
                 case "integer": return Qt.ImhDigitsOnly
                 case "url": return Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
