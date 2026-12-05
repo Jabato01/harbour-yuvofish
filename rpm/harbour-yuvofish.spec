@@ -1,9 +1,9 @@
-Name:       harbour-yuvomi
-Summary:    Unofficial Yuvomi family planner client
+Name:       harbour-yuvofish
+Summary:    YuvoFish, an unofficial Yuvomi family planner client
 Version:    0.1.0
 Release:    1
 License:    MIT
-URL:        https://github.com/Jabato01/harbour-yuvomi
+URL:        https://github.com/Jabato01/harbour-yuvofish
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
@@ -15,21 +15,21 @@ BuildRequires:  desktop-file-utils
 BuildRequires:  qt5-qttools-linguist
 
 %description
-An unofficial Sailfish OS client for Yuvomi, the self-hosted family planner:
+YuvoFish is an unofficial Sailfish OS client for Yuvomi, the self-hosted family planner:
 shared calendars, tasks, shopping lists, meal plans, recipes, notes,
 contacts, birthdays, budget, pantry, inventory, health and more, plus
 household and user administration. Needs your own Yuvomi server.
 
 %if 0%{?_chum}
-Title: Yuvomi
+Title: YuvoFish
 Type: desktop-application
 DeveloperName: Jabato01
 Categories:
  - Office
  - Calendar
 Custom:
-  Repo: https://github.com/Jabato01/harbour-yuvomi
-Icon: https://raw.githubusercontent.com/Jabato01/harbour-yuvomi/main/icons/172x172/harbour-yuvomi.png
+  Repo: https://github.com/Jabato01/harbour-yuvofish
+Icon: https://raw.githubusercontent.com/Jabato01/harbour-yuvofish/main/icons/172x172/harbour-yuvofish.png
 %endif
 
 %prep

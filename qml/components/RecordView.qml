@@ -1,5 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
+import harbour.yuvofish 1.0
 import "../js/Util.js" as Util
 
 // Shows any JSON object: plain values as rows, nested lists and objects as
@@ -22,7 +23,7 @@ Column {
         if (typeof v === "boolean") return v ? qsTr("Yes") : qsTr("No")
         var s = String(v)
         if (/(_at|_date|datetime|^date$|_on$)/.test(k) && /^\d{4}-\d{2}-\d{2}/.test(s)) return Util.formatDateTime(s)
-        return s
+        return Api.seedLabel(s)
     }
 
     Repeater {

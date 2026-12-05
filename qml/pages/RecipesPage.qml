@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 import "../js/Util.js" as Util
 
@@ -77,9 +77,7 @@ Page {
                 asynchronous: true
                 sourceSize.width: width
                 sourceSize.height: height
-                source: li.recipe.has_image || li.recipe.image_version || li.recipe.has_own_image
-                        ? client.absoluteUrl("/api/v1/recipes/" + li.recipe.id + "/image" + (li.recipe.image_version ? "?v=" + li.recipe.image_version : ""))
-                        : ""
+                source: Api.recipeImageUrl(li.recipe)
                 Rectangle {
                     anchors.fill: parent
                     visible: thumb.status !== Image.Ready

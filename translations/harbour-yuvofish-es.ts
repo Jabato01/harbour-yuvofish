@@ -2817,6 +2817,61 @@
     </message>
 </context>
 <context>
+    <name>Seeds</name>
+    <message>
+        <source>Fruit &amp; vegetables</source>
+        <translation>Frutas y verduras</translation>
+    </message>
+    <message>
+        <source>Bakery</source>
+        <translation>Panadería</translation>
+    </message>
+    <message>
+        <source>Dairy</source>
+        <translation>Lácteos</translation>
+    </message>
+    <message>
+        <source>Meat &amp; fish</source>
+        <translation>Carne y pescado</translation>
+    </message>
+    <message>
+        <source>Frozen</source>
+        <translation>Congelados</translation>
+    </message>
+    <message>
+        <source>Drinks</source>
+        <translation>Bebidas</translation>
+    </message>
+    <message>
+        <source>Household</source>
+        <translation>Hogar</translation>
+    </message>
+    <message>
+        <source>Drugstore</source>
+        <translation>Droguería</translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation>Otros</translation>
+    </message>
+    <message>
+        <source>Pantry cupboard</source>
+        <translation>Alacena</translation>
+    </message>
+    <message>
+        <source>Fridge</source>
+        <translation>Nevera</translation>
+    </message>
+    <message>
+        <source>Freezer</source>
+        <translation>Congelador</translation>
+    </message>
+    <message>
+        <source>Cellar</source>
+        <translation>Sótano</translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
         <source>Household settings</source>
@@ -3562,7 +3617,7 @@
     </message>
 </context>
 <context>
-    <name>harbour-yuvomi</name>
+    <name>harbour-yuvofish</name>
     <message>
         <source>Your session has ended. Please sign in again.</source>
         <translation>Tu sesión ha terminado. Vuelve a iniciar sesión.</translation>

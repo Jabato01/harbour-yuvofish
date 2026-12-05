@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds translations/harbour-yuvomi-<lang>.ts from the sources.
+"""Builds translations/harbour-yuvofish-<lang>.ts from the sources.
 
 lupdate does the same in the Sailfish SDK; this script exists so the
 translation can be kept up to date without the SDK, and so the strings of
@@ -7,7 +7,7 @@ js/Modules.js (labels of the generic forms, shown with
 qsTranslate("Modules", ...)) are included too.
 
     python3 tools/i18n.py extract           # list strings missing a translation
-    python3 tools/i18n.py build es          # write translations/harbour-yuvomi-es.ts
+    python3 tools/i18n.py build es          # write translations/harbour-yuvofish-es.ts
 
 Translations live in tools/i18n_<lang>.json as { "source": "translation" };
 plural sources (containing %n) map to [singular, plural].
@@ -23,7 +23,7 @@ QML = os.path.join(ROOT, "qml")
 
 STR = r'"((?:[^"\\]|\\.)*)"'
 TR_RE = re.compile(r'\bqsTr\(\s*' + STR + r'(\s*,\s*"[^"]*"\s*,)?')
-TRANSLATE_RE = re.compile(r'\bqsTranslate\(\s*"(\w+)"\s*,\s*' + STR)
+TRANSLATE_RE = re.compile(r'\b(?:qsTranslate|QT_TRANSLATE_NOOP)\(\s*"(\w+)"\s*,\s*' + STR)
 CPP_TR_RE = re.compile(r'\btr\(\s*' + STR)
 LABEL_RE = re.compile(r'\b(?:title|label|text):\s*' + STR)
 
@@ -94,7 +94,7 @@ def write_noop_file(msgs):
 
 
 def write_base(msgs):
-    """translations/harbour-yuvomi.ts: the English source catalogue."""
+    """translations/harbour-yuvofish.ts: the English source catalogue."""
     lines = ['<?xml version="1.0" encoding="utf-8"?>', "<!DOCTYPE TS>", '<TS version="2.1">']
     for ctx in sorted(msgs):
         lines.append("<context>")
@@ -106,7 +106,7 @@ def write_base(msgs):
             lines.append("    </message>")
         lines.append("</context>")
     lines.append("</TS>")
-    open(os.path.join(ROOT, "translations", "harbour-yuvomi.ts"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    open(os.path.join(ROOT, "translations", "harbour-yuvofish.ts"), "w", encoding="utf-8").write("\n".join(lines) + "\n")
 
 
 def build(lang):
@@ -139,7 +139,7 @@ def build(lang):
         lines.append("</context>")
     lines.append("</TS>")
     os.makedirs(os.path.join(ROOT, "translations"), exist_ok=True)
-    target = os.path.join(ROOT, "translations", "harbour-yuvomi-%s.ts" % lang)
+    target = os.path.join(ROOT, "translations", "harbour-yuvofish-%s.ts" % lang)
     open(target, "w", encoding="utf-8").write("\n".join(lines) + "\n")
     write_noop_file(msgs)
     write_base(msgs)

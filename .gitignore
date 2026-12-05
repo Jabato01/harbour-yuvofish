@@ -8,8 +8,8 @@ build*/
 RPMS/
 *.rpm
 .qmake.stash
-harbour-yuvomi
-!harbour-yuvomi.*
+harbour-yuvofish
+!harbour-yuvofish.*
 translations/*.qm
 .DS_Store
 tools/qmlcheck/qmlcheck

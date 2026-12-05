@@ -2784,6 +2784,61 @@
     </message>
 </context>
 <context>
+    <name>Seeds</name>
+    <message>
+        <source>Fruit &amp; vegetables</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Bakery</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Dairy</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Meat &amp; fish</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Frozen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drinks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Household</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Drugstore</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Other</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pantry cupboard</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Fridge</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Freezer</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Cellar</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>SettingsPage</name>
     <message>
         <source>Household settings</source>
@@ -3523,7 +3578,7 @@
     </message>
 </context>
 <context>
-    <name>harbour-yuvomi</name>
+    <name>harbour-yuvofish</name>
     <message>
         <source>Your session has ended. Please sign in again.</source>
         <translation type="unfinished"></translation>

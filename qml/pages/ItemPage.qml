@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 import "../js/Util.js" as Util
 import "../js/Modules.js" as Modules
@@ -74,7 +74,7 @@ Page {
             id: column
             width: parent.width
             PageHeader {
-                title: page.cfg.titleField && page.record[page.cfg.titleField] ? String(page.record[page.cfg.titleField]) : Util.guessTitle(page.record)
+                title: Api.seedLabel(page.cfg.titleField && page.record[page.cfg.titleField] ? String(page.record[page.cfg.titleField]) : Util.guessTitle(page.record))
                 description: qsTranslate("Modules", page.cfg.title || "")
             }
 

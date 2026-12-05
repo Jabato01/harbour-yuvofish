@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 import "../js/Util.js" as Util
 
@@ -117,7 +117,7 @@ Page {
         }
 
         section.property: "category"
-        section.delegate: SectionHeader { text: section }
+        section.delegate: SectionHeader { text: Api.seedLabel(section) }
 
         PullDownMenu {
             busy: page.loading

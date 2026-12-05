@@ -1,9 +1,9 @@
-# Yuvomi for Sailfish OS (unofficial)
+# YuvoFish
 
-A native Sailfish OS client for [Yuvomi](https://github.com/ulsklyc/yuvomi),
+YuvoFish is a native Sailfish OS client for [Yuvomi](https://github.com/ulsklyc/yuvomi),
 the self-hosted family planner.
 
-> **Unofficial.** This app is not made, endorsed or supported by the Yuvomi
+> **Unofficial.** YuvoFish is not made, endorsed or supported by the Yuvomi
 > project. You need your own Yuvomi server (tested against the API of
 > Yuvomi 2.98). Please report problems with this client here, not upstream.
 
@@ -41,8 +41,8 @@ For a server on your own network with a self-signed certificate, switch on
 "Accept self-signed certificate". SSL errors are then ignored **only** for that server.
 
 **Security note:** the session cookie, device credential or API token are stored
-unencrypted in the app's own folders (`~/.local/share/harbour-yuvomi/` for the
-cookie, `~/.config/harbour-yuvomi/` for a device credential or token). Sign out (or revoke the device in the web app) if you lose the phone.
+unencrypted in the app's own folders (`~/.local/share/harbour-yuvofish/` for the
+cookie, `~/.config/harbour-yuvofish/` for a device credential or token). Sign out (or revoke the device in the web app) if you lose the phone.
 
 ## Building
 
@@ -57,11 +57,11 @@ sfdk build
 ```
 
 The RPM ends up in `RPMS/`. Install it on a device with `sfdk deploy --sdk` or copy
-it over and run `pkcon install-local harbour-yuvomi-*.rpm` (as devel-su).
+it over and run `pkcon install-local harbour-yuvofish-*.rpm` (as devel-su).
 Build for `armv7hl`, `aarch64` and `i486` to cover all devices.
 
 The app uses only Qt 5.6 / Silica APIs allowed in Jolla Harbour
-(`harbour-` prefix, Sailjail permissions in `harbour-yuvomi.desktop`).
+(`harbour-` prefix, Sailjail permissions in `harbour-yuvofish.desktop`).
 
 ## Project layout
 
@@ -90,7 +90,7 @@ phone's QML engine rejects, and components used without `import "../components"`
 `tools/qmlcheck/` is a small Qt program that compiles every QML file of the
 installed app with the device's own Qt and Silica. Build it in the SDK target
 (`sb2 qmake && sb2 make`), copy it to the phone and run
-`/tmp/qmlcheck /usr/share/harbour-yuvomi/qml` as `defaultuser`.
+`/tmp/qmlcheck /usr/share/harbour-yuvofish/qml` as `defaultuser`.
 
 ```bash
 python3 tools/i18n.py extract es
@@ -100,10 +100,10 @@ Lists strings without a Spanish translation; add them to `tools/i18n_es.json`, t
 ```bash
 python3 tools/i18n.py build es
 ```
-This writes `translations/harbour-yuvomi-es.ts`, the English base file and
+This writes `translations/harbour-yuvofish-es.ts`, the English base file and
 `qml/js/TranslatableStrings.js`, so that `lupdate` keeps strings shown through
 `qsTranslate` with a variable. A new language is another `i18n_<lang>.json`
-plus an entry in `TRANSLATIONS` in `harbour-yuvomi.pro`.
+plus an entry in `TRANSLATIONS` in `harbour-yuvofish.pro`.
 
 ```bash
 python3 tools/gen_catalog.py /path/to/yuvomi > qml/js/Catalog.js
@@ -117,8 +117,8 @@ Redraws the PNG icons.
 
 ## Publishing
 
-1. The repository is <https://github.com/Jabato01/harbour-yuvomi>; the spec points there.
-2. Update `Version` in the spec and add an entry to `rpm/harbour-yuvomi.changes`.
+1. The repository is <https://github.com/Jabato01/harbour-yuvofish>; the spec points there.
+2. Update `Version` in the spec and add an entry to `rpm/harbour-yuvofish.changes`.
 3. Tag the release (`git tag v0.1.0`), build the RPMs for all architectures and attach
    them to a GitHub release.
 4. **Sailfish:Chum**: submit the package to the
@@ -132,13 +132,13 @@ Redraws the PNG icons.
 ## License
 
 MIT, see [LICENSE](LICENSE). Yuvomi itself is MIT-licensed by its authors;
-the name is used here only to say which server this client works with.
+YuvoFish is an independent project; the Yuvomi name is used only to say which server it works with.
 
 ---
 
 ## En español
 
-Cliente **no oficial** de Yuvomi para Sailfish OS. Necesitas tu propio servidor Yuvomi.
+**YuvoFish** es un cliente **no oficial** de Yuvomi para Sailfish OS. Necesitas tu propio servidor Yuvomi.
 Permite usar todo lo que ofrece el servidor: calendarios familiares con eventos recurrentes,
 tareas, listas de la compra, menús y recetas, notas, contactos, cumpleaños, presupuesto,
 despensa, inventario, salud, turnos y más, además de la administración de usuarios,
@@ -150,4 +150,4 @@ operación que no tenga pantalla propia.
 **Traducir:** añade las cadenas a `tools/i18n_es.json` y ejecuta `python3 tools/i18n.py build es`.
 
 Las credenciales se guardan sin cifrar en las carpetas propias de la app
-(`~/.local/share/harbour-yuvomi/` y `~/.config/harbour-yuvomi/`). Cierra sesión o revoca el dispositivo desde la web si pierdes el teléfono.
+(`~/.local/share/harbour-yuvofish/` y `~/.config/harbour-yuvofish/`). Cierra sesión o revoca el dispositivo desde la web si pierdes el teléfono.

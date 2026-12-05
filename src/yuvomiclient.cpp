@@ -25,7 +25,7 @@ static const int kTimeoutMs = 45000;
 YuvomiClient::YuvomiClient(QObject *parent)
     : QObject(parent)
     , m_nam(new YuvomiNetworkManager(this))
-    , m_settings(QStringLiteral("harbour-yuvomi"), QStringLiteral("harbour-yuvomi"))
+    , m_settings(QStringLiteral("harbour-yuvofish"), QStringLiteral("harbour-yuvofish"))
     , m_ignoreSsl(false)
     , m_pending(0)
 {
@@ -138,7 +138,7 @@ QNetworkReply *YuvomiClient::startRequest(const Call &call)
     QNetworkRequest req(QUrl(absoluteUrl(call.path)));
     req.setRawHeader("Accept", "application/json");
     req.setRawHeader("Accept-Language", QLocale::system().name().left(2).toLatin1());
-    req.setRawHeader("X-Requested-With", "harbour-yuvomi");
+    req.setRawHeader("X-Requested-With", "harbour-yuvofish");
     req.setAttribute(QNetworkRequest::FollowRedirectsAttribute, false);
     if (!call.body.isEmpty())
         req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));

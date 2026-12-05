@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 import "../js/Util.js" as Util
 import "../js/Modules.js" as Modules
@@ -45,7 +45,7 @@ Page {
         }, function (msg) { loading = false; loaded = true; Api.error(msg) })
     }
 
-    function titleOf(it) { return cfg.titleField && !Util.isEmpty(it[cfg.titleField]) ? String(it[cfg.titleField]) : Util.guessTitle(it) }
+    function titleOf(it) { return Api.seedLabel(cfg.titleField && !Util.isEmpty(it[cfg.titleField]) ? String(it[cfg.titleField]) : Util.guessTitle(it)) }
     function subtitleOf(it) {
         if (!cfg.subtitleFields) return Util.guessSubtitle(it)
         var parts = []
@@ -55,6 +55,7 @@ Page {
             if (Util.isEmpty(v) || typeof v === "object") continue
             if (typeof v === "boolean") v = v ? qsTranslate("Modules", k) : ""
             else if (/(_at|_date|^date$|_on$)/.test(k)) v = Util.formatDateTime(v)
+            else v = Api.seedLabel(String(v))
             if (v !== "") parts.push(v)
         }
         return parts.join(" · ")

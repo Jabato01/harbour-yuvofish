@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 
 // Sign in with a password (full access, including administration), a

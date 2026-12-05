@@ -174,6 +174,41 @@ QtObject {
         }, function () {})
     }
 
+    // Yuvomi stores its seed shopping categories and pantry locations under
+    // German names and translates them only for display; a name the household
+    // changed stays as it is. Same mapping as the web app's
+    // utils/shopping-categories.js and utils/pantry-locations.js.
+    readonly property var seedNames: ({
+        "Obst & Gemüse": QT_TRANSLATE_NOOP("Seeds", "Fruit & vegetables"),
+        "Backwaren": QT_TRANSLATE_NOOP("Seeds", "Bakery"),
+        "Milchprodukte": QT_TRANSLATE_NOOP("Seeds", "Dairy"),
+        "Fleisch & Fisch": QT_TRANSLATE_NOOP("Seeds", "Meat & fish"),
+        "Tiefkühl": QT_TRANSLATE_NOOP("Seeds", "Frozen"),
+        "Getränke": QT_TRANSLATE_NOOP("Seeds", "Drinks"),
+        "Haushalt": QT_TRANSLATE_NOOP("Seeds", "Household"),
+        "Drogerie": QT_TRANSLATE_NOOP("Seeds", "Drugstore"),
+        "Sonstiges": QT_TRANSLATE_NOOP("Seeds", "Other"),
+        "Vorratsschrank": QT_TRANSLATE_NOOP("Seeds", "Pantry cupboard"),
+        "Kühlschrank": QT_TRANSLATE_NOOP("Seeds", "Fridge"),
+        "Gefrierschrank": QT_TRANSLATE_NOOP("Seeds", "Freezer"),
+        "Keller": QT_TRANSLATE_NOOP("Seeds", "Cellar")
+    })
+    function seedLabel(name) {
+        var en = seedNames[name]
+        return en ? qsTranslate("Seeds", en) : name
+    }
+
+    // The picture of a recipe: its own upload, else the thumbnail of the recipe
+    // provider (Mealie, Tandoor, ...) it mirrors, else none.
+    function recipeImageUrl(r, bust) {
+        if (!r || !r.id) return ""
+        if (Util.truthy(r.has_own_image))
+            return client.absoluteUrl("/api/v1/recipes/" + r.id + "/image?v=" + (r.image_version || r.updated_at || "") + (bust ? "&b=" + bust : ""))
+        if (Util.truthy(r.provider_has_image))
+            return client.absoluteUrl("/api/v1/recipes/" + r.id + "/provider-thumbnail")
+        return ""
+    }
+
     function memberName(id) {
         for (var i = 0; i < members.length; i++)
             if (members[i].id === id) return members[i].display_name || members[i].username

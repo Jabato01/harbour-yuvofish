@@ -632,5 +632,16 @@
 "weekly": "semanal",
 "weight": "peso",
 "yearly": "anual",
-"Source code of this app": "Código fuente de esta app"
+"Source code of this app": "Código fuente de esta app",
+"Fruit & vegetables": "Frutas y verduras",
+"Bakery": "Panadería",
+"Dairy": "Lácteos",
+"Meat & fish": "Carne y pescado",
+"Frozen": "Congelados",
+"Drinks": "Bebidas",
+"Drugstore": "Droguería",
+"Pantry cupboard": "Alacena",
+"Fridge": "Nevera",
+"Freezer": "Congelador",
+"Cellar": "Sótano"
 }

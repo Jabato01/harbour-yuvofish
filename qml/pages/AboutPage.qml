@@ -12,13 +12,13 @@ Page {
             PageHeader { title: qsTr("About") }
             Image {
                 anchors.horizontalCenter: parent.horizontalCenter
-                source: "/usr/share/icons/hicolor/172x172/apps/harbour-yuvomi.png"
+                source: "/usr/share/icons/hicolor/172x172/apps/harbour-yuvofish.png"
                 width: Theme.iconSizeExtraLarge
                 height: width
             }
             Label {
                 anchors.horizontalCenter: parent.horizontalCenter
-                text: "Yuvomi for Sailfish OS " + client.appVersion
+                text: "YuvoFish " + client.appVersion
                 font.pixelSize: Theme.fontSizeLarge
                 color: Theme.highlightColor
             }
@@ -46,7 +46,7 @@ Page {
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Source code of this app")
-                onClicked: Qt.openUrlExternally("https://github.com/Jabato01/harbour-yuvomi")
+                onClicked: Qt.openUrlExternally("https://github.com/Jabato01/harbour-yuvofish")
             }
             Button {
                 anchors.horizontalCenter: parent.horizontalCenter

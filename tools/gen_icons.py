@@ -112,8 +112,8 @@ if __name__ == "__main__":
     for s in SIZES:
         d = os.path.join(ROOT, "icons", "%dx%d" % (s, s))
         os.makedirs(d, exist_ok=True)
-        with open(os.path.join(d, "harbour-yuvomi.png"), "wb") as f:
+        with open(os.path.join(d, "harbour-yuvofish.png"), "wb") as f:
             f.write(render(s))
-    with open(os.path.join(ROOT, "icons", "harbour-yuvomi.svg"), "w") as f:
+    with open(os.path.join(ROOT, "icons", "harbour-yuvofish.svg"), "w") as f:
         f.write(SVG)
     print("icons written")

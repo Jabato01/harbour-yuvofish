@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 import "../js/Util.js" as Util
 
@@ -98,7 +98,7 @@ Page {
                 height: status === Image.Ready ? width * 0.6 : 0
                 fillMode: Image.PreserveAspectCrop
                 asynchronous: true
-                source: page.recipe ? client.absoluteUrl("/api/v1/recipes/" + page.recipeId + "/image?v=" + (page.recipe.image_version || "") + page.imageBust) : ""
+                source: Api.recipeImageUrl(page.recipe, page.imageBust)
             }
 
             Row {

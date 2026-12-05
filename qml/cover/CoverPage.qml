@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../js/Util.js" as Util
 
 // Today's next events and open tasks at a glance.
@@ -23,7 +23,7 @@ CoverBackground {
 
     Image {
         anchors { horizontalCenter: parent.horizontalCenter; bottom: parent.bottom; bottomMargin: Theme.paddingLarge }
-        source: "/usr/share/icons/hicolor/172x172/apps/harbour-yuvomi.png"
+        source: "/usr/share/icons/hicolor/172x172/apps/harbour-yuvofish.png"
         width: parent.width * 0.7
         height: width
         opacity: 0.12
@@ -33,7 +33,7 @@ CoverBackground {
         anchors { left: parent.left; right: parent.right; top: parent.top; margins: Theme.paddingLarge }
         spacing: Theme.paddingSmall
         Label {
-            text: "Yuvomi"
+            text: "YuvoFish"
             color: Theme.highlightColor
             font.pixelSize: Theme.fontSizeMedium
         }

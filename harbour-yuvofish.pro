@@ -1,5 +1,5 @@
-# Yuvomi for Sailfish OS - unofficial client for the self-hosted Yuvomi family planner.
-TARGET = harbour-yuvomi
+# YuvoFish - unofficial Sailfish OS client for the self-hosted Yuvomi family planner.
+TARGET = harbour-yuvofish
 
 CONFIG += sailfishapp c++11
 QT += network
@@ -16,22 +16,22 @@ HEADERS += \
     src/yuvomiclient.h
 
 DISTFILES += \
-    qml/harbour-yuvomi.qml \
+    qml/harbour-yuvofish.qml \
     qml/cover/*.qml \
     qml/components/*.qml \
     qml/pages/*.qml \
     qml/services/*.qml \
     qml/js/*.js \
-    rpm/harbour-yuvomi.spec \
-    rpm/harbour-yuvomi.changes \
+    rpm/harbour-yuvofish.spec \
+    rpm/harbour-yuvofish.changes \
     translations/*.ts \
-    harbour-yuvomi.desktop
+    harbour-yuvofish.desktop
 
 SAILFISHAPP_ICONS = 86x86 108x108 128x128 172x172
 
 CONFIG += sailfishapp_i18n
 TRANSLATIONS += \
-    translations/harbour-yuvomi.ts \
-    translations/harbour-yuvomi-es.ts
+    translations/harbour-yuvofish.ts \
+    translations/harbour-yuvofish-es.ts
 
 DEFINES += APP_VERSION=\\\"$$VERSION\\\"

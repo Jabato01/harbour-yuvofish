@@ -1,7 +1,7 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
 import Sailfish.Pickers 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../js/Util.js" as Util
 
 // One form field driven by a description { key, label, type, options, ... }
@@ -99,7 +99,7 @@ Item {
         DateField {
             width: root.width
             label: root.fieldLabel
-            dateValue: root.fieldValue ? String(root.fieldValue).substring(0, 10) : ""
+            dateValue: root.initial ? String(root.initial).substring(0, 10) : ""
             onDateValueChanged: root.fieldValue = dateValue
         }
     }
@@ -108,7 +108,7 @@ Item {
         TimeField {
             width: root.width
             label: root.fieldLabel
-            timeValue: root.fieldValue ? String(root.fieldValue).substring(0, 5) : ""
+            timeValue: root.initial ? String(root.initial).substring(0, 5) : ""
             onTimeValueChanged: root.fieldValue = timeValue
         }
     }
@@ -120,13 +120,13 @@ Item {
             DateField {
                 id: d
                 label: root.fieldLabel
-                dateValue: root.fieldValue ? String(root.fieldValue).substring(0, 10) : ""
+                dateValue: root.initial ? String(root.initial).substring(0, 10) : ""
                 onDateValueChanged: dtColumn.rebuild()
             }
             TimeField {
                 id: tm
                 label: qsTr("Time")
-                timeValue: Util.hasTime(root.fieldValue) ? String(root.fieldValue).substring(11, 16) : ""
+                timeValue: Util.hasTime(root.initial) ? String(root.initial).substring(11, 16) : ""
                 onTimeValueChanged: dtColumn.rebuild()
             }
             function rebuild() {
@@ -174,7 +174,7 @@ Item {
                         for (var i = 0; i < items.length; i++) {
                             var it = items[i]
                             r.push({ value: it[root.field.valueField || "id"],
-                                     text: Array(depth + 1).join("  ") + (it[root.field.textField || "name"] || Util.guessTitle(it)) })
+                                     text: Array(depth + 1).join("  ") + Api.seedLabel(it[root.field.textField || "name"] || Util.guessTitle(it)) })
                             if (it.children && it.children.length) flat(it.children, depth + 1)
                             if (it.subcategories && it.subcategories.length) flat(it.subcategories, depth + 1)
                         }

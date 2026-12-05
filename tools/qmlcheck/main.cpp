@@ -25,12 +25,12 @@ public:
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    const QString root = argc > 1 ? QString::fromLocal8Bit(argv[1]) : QStringLiteral("/usr/share/harbour-yuvomi/qml");
+    const QString root = argc > 1 ? QString::fromLocal8Bit(argv[1]) : QStringLiteral("/usr/share/harbour-yuvofish/qml");
     QQmlEngine engine;
     FakeClient client;
     engine.rootContext()->setContextProperty(QStringLiteral("client"), &client);
     qmlRegisterSingletonType(QUrl::fromLocalFile(root + QStringLiteral("/services/Api.qml")),
-                             "harbour.yuvomi", 1, 0, "Api");
+                             "harbour.yuvofish", 1, 0, "Api");
     int bad = 0, total = 0;
     QDirIterator it(root, QStringList() << QStringLiteral("*.qml"), QDir::Files, QDirIterator::Subdirectories);
     while (it.hasNext()) {
@@ -49,7 +49,7 @@ int main(int argc, char *argv[])
     }
     // The singleton itself: instantiate it through a tiny component.
     QQmlComponent s(&engine);
-    s.setData("import QtQuick 2.0\nimport harbour.yuvomi 1.0\nQtObject { property var a: Api.signedIn }", QUrl());
+    s.setData("import QtQuick 2.0\nimport harbour.yuvofish 1.0\nQtObject { property var a: Api.signedIn }", QUrl());
     QObject *o = s.create();
     if (!o) {
         ++bad;

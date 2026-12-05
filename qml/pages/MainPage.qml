@@ -1,6 +1,6 @@
 import QtQuick 2.0
 import Sailfish.Silica 1.0
-import harbour.yuvomi 1.0
+import harbour.yuvofish 1.0
 import "../components"
 import "../js/Util.js" as Util
 import "../js/Modules.js" as Modules
@@ -58,7 +58,7 @@ Page {
             width: parent.width
 
             PageHeader {
-                title: (Api.preferences && Api.preferences.app_name) || "Yuvomi"
+                title: (Api.preferences && Api.preferences.app_name) || "YuvoFish"
                 description: Api.me ? qsTr("Hello, %1").arg(Api.me.display_name || Api.me.username) : ""
             }
 

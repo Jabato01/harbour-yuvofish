@@ -13,8 +13,8 @@
 int main(int argc, char *argv[])
 {
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
-    app->setOrganizationName(QStringLiteral("harbour-yuvomi"));
-    app->setApplicationName(QStringLiteral("harbour-yuvomi"));
+    app->setOrganizationName(QStringLiteral("harbour-yuvofish"));
+    app->setApplicationName(QStringLiteral("harbour-yuvofish"));
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
 
@@ -27,7 +27,7 @@ int main(int argc, char *argv[])
     view->rootContext()->setContextProperty(QStringLiteral("client"), &client);
 
     qmlRegisterSingletonType(SailfishApp::pathTo(QStringLiteral("qml/services/Api.qml")),
-                             "harbour.yuvomi", 1, 0, "Api");
+                             "harbour.yuvofish", 1, 0, "Api");
 
     view->setSource(SailfishApp::pathToMainQml());
     view->show();
