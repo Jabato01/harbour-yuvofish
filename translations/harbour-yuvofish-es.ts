@@ -1084,6 +1084,34 @@
         <translation>Color</translation>
     </message>
     <message>
+        <source>accent</source>
+        <translation>acento</translation>
+    </message>
+    <message>
+        <source>green</source>
+        <translation>verde</translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation>naranja</translation>
+    </message>
+    <message>
+        <source>red</source>
+        <translation>rojo</translation>
+    </message>
+    <message>
+        <source>budget colour</source>
+        <translation>color de presupuesto</translation>
+    </message>
+    <message>
+        <source>meals colour</source>
+        <translation>color de comidas</translation>
+    </message>
+    <message>
+        <source>grey</source>
+        <translation>gris</translation>
+    </message>
+    <message>
         <source>Birthdays</source>
         <translation>Cumpleaños</translation>
     </message>
@@ -1222,6 +1250,10 @@
     <message>
         <source>Number of instalments</source>
         <translation>Número de plazos</translation>
+    </message>
+    <message>
+        <source>Direction</source>
+        <translation>Sentido</translation>
     </message>
     <message>
         <source>First month (YYYY-MM)</source>
@@ -1364,8 +1396,8 @@
         <translation>Qué se hizo</translation>
     </message>
     <message>
-        <source>Cost</source>
-        <translation>Coste</translation>
+        <source>Odometer</source>
+        <translation>Cuentakilómetros</translation>
     </message>
     <message>
         <source>Inventory locations</source>
@@ -1516,10 +1548,6 @@
         <translation>Anotar dinero</translation>
     </message>
     <message>
-        <source>Direction</source>
-        <translation>Sentido</translation>
-    </message>
-    <message>
         <source>Set allowance</source>
         <translation>Fijar paga periódica</translation>
     </message>
@@ -1528,8 +1556,8 @@
         <translation>Frecuencia</translation>
     </message>
     <message>
-        <source>Day</source>
-        <translation>Día</translation>
+        <source>Day (of the month, or 1 = Monday)</source>
+        <translation>Día (del mes, o 1 = lunes)</translation>
     </message>
     <message>
         <source>Paused</source>
@@ -1568,8 +1596,20 @@
         <translation>Registrar entrada</translation>
     </message>
     <message>
+        <source>Housekeeper</source>
+        <translation>Persona de limpieza</translation>
+    </message>
+    <message>
+        <source>Rate of the visit</source>
+        <translation>Tarifa de la visita</translation>
+    </message>
+    <message>
         <source>Check out</source>
         <translation>Registrar salida</translation>
+    </message>
+    <message>
+        <source>Extras</source>
+        <translation>Extras</translation>
     </message>
     <message>
         <source>Request supplies</source>
@@ -1608,6 +1648,10 @@
         <translation>Marcar como no pagada</translation>
     </message>
     <message>
+        <source>What happened</source>
+        <translation>Qué pasó</translation>
+    </message>
+    <message>
         <source>Health</source>
         <translation>Salud</translation>
     </message>
@@ -1616,8 +1660,36 @@
         <translation>Medida</translation>
     </message>
     <message>
-        <source>Value</source>
-        <translation>Valor</translation>
+        <source>weight</source>
+        <translation>peso</translation>
+    </message>
+    <message>
+        <source>blood pressure</source>
+        <translation>tensión arterial</translation>
+    </message>
+    <message>
+        <source>temperature</source>
+        <translation>temperatura</translation>
+    </message>
+    <message>
+        <source>blood glucose</source>
+        <translation>glucosa en sangre</translation>
+    </message>
+    <message>
+        <source>oxygen saturation</source>
+        <translation>saturación de oxígeno</translation>
+    </message>
+    <message>
+        <source>Value (blood pressure: systolic)</source>
+        <translation>Valor (tensión: sistólica)</translation>
+    </message>
+    <message>
+        <source>Diastolic (blood pressure)</source>
+        <translation>Diastólica (tensión)</translation>
+    </message>
+    <message>
+        <source>Pulse (blood pressure)</source>
+        <translation>Pulso (tensión)</translation>
     </message>
     <message>
         <source>Measured at</source>
@@ -1744,6 +1816,10 @@
         <translation>Parámetro</translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation>Valor</translation>
+    </message>
+    <message>
         <source>Reference low</source>
         <translation>Referencia mínima</translation>
     </message>
@@ -1752,8 +1828,20 @@
         <translation>Referencia máxima</translation>
     </message>
     <message>
-        <source>Start or stop fasting</source>
-        <translation>Empezar o terminar el ayuno</translation>
+        <source>Start fasting</source>
+        <translation>Empezar ayuno</translation>
+    </message>
+    <message>
+        <source>Goal (minutes, at least 60)</source>
+        <translation>Objetivo (minutos, al menos 60)</translation>
+    </message>
+    <message>
+        <source>Finish fasting</source>
+        <translation>Terminar ayuno</translation>
+    </message>
+    <message>
+        <source>Delete</source>
+        <translation>Eliminar</translation>
     </message>
     <message>
         <source>Current state</source>
@@ -1804,6 +1892,10 @@
         <translation>Días del ciclo</translation>
     </message>
     <message>
+        <source>Day</source>
+        <translation>Día</translation>
+    </message>
+    <message>
         <source>Shift type</source>
         <translation>Tipo de turno</translation>
     </message>
@@ -1844,6 +1936,14 @@
         <translation>Gastos compartidos</translation>
     </message>
     <message>
+        <source>Kind</source>
+        <translation>Tipo</translation>
+    </message>
+    <message>
+        <source>Currency (EUR, USD, ...)</source>
+        <translation>Moneda (EUR, USD, ...)</translation>
+    </message>
+    <message>
         <source>Split method</source>
         <translation>Forma de reparto</translation>
     </message>
@@ -1868,6 +1968,10 @@
         <translation>Saldar cuentas</translation>
     </message>
     <message>
+        <source>What</source>
+        <translation>Qué</translation>
+    </message>
+    <message>
         <source>Paid by</source>
         <translation>Pagado por</translation>
     </message>
@@ -1880,8 +1984,20 @@
         <translation>Invitar a un invitado</translation>
     </message>
     <message>
+        <source>Password (at least 8 characters)</source>
+        <translation>Contraseña (mínimo 8 caracteres)</translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation>Nombre de usuario</translation>
+    </message>
+    <message>
         <source>Recurring expenses</source>
         <translation>Gastos periódicos</translation>
+    </message>
+    <message>
+        <source>First date</source>
+        <translation>Primera fecha</translation>
     </message>
     <message>
         <source>Pause or resume</source>
@@ -2024,12 +2140,12 @@
         <translation>Pantallas de pared</translation>
     </message>
     <message>
-        <source>Label</source>
-        <translation>Etiqueta</translation>
+        <source>Name (for example Kitchen)</source>
+        <translation>Nombre (por ejemplo, Cocina)</translation>
     </message>
     <message>
-        <source>Name shown</source>
-        <translation>Nombre visible</translation>
+        <source>Photo screensaver</source>
+        <translation>Salvapantallas de fotos</translation>
     </message>
     <message>
         <source>Issue a pairing code</source>
@@ -2092,6 +2208,70 @@
         <translation>privado</translation>
     </message>
     <message>
+        <source>shared</source>
+        <translation>compartido</translation>
+    </message>
+    <message>
+        <source>shared amount</source>
+        <translation>importe compartido</translation>
+    </message>
+    <message>
+        <source>family</source>
+        <translation>familia</translation>
+    </message>
+    <message>
+        <source>restricted</source>
+        <translation>restringido</translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation>general</translation>
+    </message>
+    <message>
+        <source>groceries</source>
+        <translation>alimentación</translation>
+    </message>
+    <message>
+        <source>rent</source>
+        <translation>alquiler</translation>
+    </message>
+    <message>
+        <source>utilities</source>
+        <translation>suministros</translation>
+    </message>
+    <message>
+        <source>baby</source>
+        <translation>bebé</translation>
+    </message>
+    <message>
+        <source>pets</source>
+        <translation>mascotas</translation>
+    </message>
+    <message>
+        <source>school</source>
+        <translation>colegio</translation>
+    </message>
+    <message>
+        <source>travel</source>
+        <translation>viajes</translation>
+    </message>
+    <message>
+        <source>shopping</source>
+        <translation>compras</translation>
+    </message>
+    <message>
+        <source>subscriptions</source>
+        <translation>suscripciones</translation>
+    </message>
+    <message>
+        <source>health</source>
+        <translation>salud</translation>
+    </message>
+    <message>
+        <source>home</source>
+        <translation>hogar</translation>
+    </message>
+    <message>
         <source>checking</source>
         <translation>cuenta corriente</translation>
     </message>
@@ -2124,6 +2304,30 @@
         <translation>ingreso</translation>
     </message>
     <message>
+        <source>lent</source>
+        <translation>prestado</translation>
+    </message>
+    <message>
+        <source>borrowed</source>
+        <translation>pedido prestado</translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation>ninguna</translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation>fijo</translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation>variable</translation>
+    </message>
+    <message>
+        <source>fixed then variable</source>
+        <translation>fijo y luego variable</translation>
+    </message>
+    <message>
         <source>weekly</source>
         <translation>semanal</translation>
     </message>
@@ -2140,6 +2344,78 @@
         <translation>anual</translation>
     </message>
     <message>
+        <source>pcs</source>
+        <translation>uds</translation>
+    </message>
+    <message>
+        <source>g</source>
+        <translation>g</translation>
+    </message>
+    <message>
+        <source>kg</source>
+        <translation>kg</translation>
+    </message>
+    <message>
+        <source>ml</source>
+        <translation>ml</translation>
+    </message>
+    <message>
+        <source>l</source>
+        <translation>l</translation>
+    </message>
+    <message>
+        <source>pkg</source>
+        <translation>paquete</translation>
+    </message>
+    <message>
+        <source>can</source>
+        <translation>lata</translation>
+    </message>
+    <message>
+        <source>bottle</source>
+        <translation>botella</translation>
+    </message>
+    <message>
+        <source>jar</source>
+        <translation>tarro</translation>
+    </message>
+    <message>
+        <source>bag</source>
+        <translation>bolsa</translation>
+    </message>
+    <message>
+        <source>good</source>
+        <translation>bueno</translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation>nuevo</translation>
+    </message>
+    <message>
+        <source>fair</source>
+        <translation>aceptable</translation>
+    </message>
+    <message>
+        <source>poor</source>
+        <translation>malo</translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation>activo</translation>
+    </message>
+    <message>
+        <source>sold</source>
+        <translation>vendido</translation>
+    </message>
+    <message>
+        <source>disposed</source>
+        <translation>desechado</translation>
+    </message>
+    <message>
+        <source>lost</source>
+        <translation>perdido</translation>
+    </message>
+    <message>
         <source>monthly fixed day</source>
         <translation>mensual, día fijo</translation>
     </message>
@@ -2152,44 +2428,16 @@
         <translation>cargo</translation>
     </message>
     <message>
-        <source>weight</source>
-        <translation>peso</translation>
+        <source>taken</source>
+        <translation>tomada</translation>
     </message>
     <message>
-        <source>blood pressure systolic</source>
-        <translation>tensión sistólica</translation>
+        <source>skipped</source>
+        <translation>omitida</translation>
     </message>
     <message>
-        <source>blood pressure diastolic</source>
-        <translation>tensión diastólica</translation>
-    </message>
-    <message>
-        <source>pulse</source>
-        <translation>pulso</translation>
-    </message>
-    <message>
-        <source>temperature</source>
-        <translation>temperatura</translation>
-    </message>
-    <message>
-        <source>blood glucose</source>
-        <translation>glucosa en sangre</translation>
-    </message>
-    <message>
-        <source>oxygen saturation</source>
-        <translation>saturación de oxígeno</translation>
-    </message>
-    <message>
-        <source>height</source>
-        <translation>altura</translation>
-    </message>
-    <message>
-        <source>steps</source>
-        <translation>pasos</translation>
-    </message>
-    <message>
-        <source>sleep hours</source>
-        <translation>horas de sueño</translation>
+        <source>pending</source>
+        <translation>pendiente</translation>
     </message>
     <message>
         <source>low</source>
@@ -2204,6 +2452,54 @@
         <translation>alta</translation>
     </message>
     <message>
+        <source>medical</source>
+        <translation>médico</translation>
+    </message>
+    <message>
+        <source>identity</source>
+        <translation>identidad</translation>
+    </message>
+    <message>
+        <source>insurance</source>
+        <translation>seguros</translation>
+    </message>
+    <message>
+        <source>finance</source>
+        <translation>finanzas</translation>
+    </message>
+    <message>
+        <source>vehicle</source>
+        <translation>vehículo</translation>
+    </message>
+    <message>
+        <source>legal</source>
+        <translation>legal</translation>
+    </message>
+    <message>
+        <source>warranty</source>
+        <translation>garantía</translation>
+    </message>
+    <message>
+        <source>taxes</source>
+        <translation>impuestos</translation>
+    </message>
+    <message>
+        <source>work</source>
+        <translation>trabajo</translation>
+    </message>
+    <message>
+        <source>household</source>
+        <translation>hogar</translation>
+    </message>
+    <message>
+        <source>couple</source>
+        <translation>pareja</translation>
+    </message>
+    <message>
+        <source>event</source>
+        <translation>evento</translation>
+    </message>
+    <message>
         <source>equal</source>
         <translation>a partes iguales</translation>
     </message>
@@ -2212,7 +2508,7 @@
         <translation>partes</translation>
     </message>
     <message>
-        <source>percent</source>
+        <source>percentage</source>
         <translation>porcentaje</translation>
     </message>
     <message>
@@ -2234,10 +2530,6 @@
     <message>
         <source>away</source>
         <translation>ausente</translation>
-    </message>
-    <message>
-        <source>household</source>
-        <translation>hogar</translation>
     </message>
     <message>
         <source>personal</source>
@@ -2298,10 +2590,6 @@
     <message>
         <source>Recipient</source>
         <translation>Destinatario</translation>
-    </message>
-    <message>
-        <source>Username</source>
-        <translation>Nombre de usuario</translation>
     </message>
 </context>
 <context>

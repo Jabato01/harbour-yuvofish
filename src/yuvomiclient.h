@@ -62,6 +62,8 @@ public:
     Q_INVOKABLE QString absoluteUrl(const QString &path) const;
     Q_INVOKABLE QString fileToDataUrl(const QString &localPath) const;
     Q_INVOKABLE QString newUuid() const;
+    /* The phone's time zone as an IANA name, e.g. "Europe/Madrid". */
+    Q_INVOKABLE QString timeZoneId() const;
 
     /* Small persistent app preferences for QML. */
     Q_INVOKABLE QVariant value(const QString &key, const QVariant &defaultValue = QVariant()) const;

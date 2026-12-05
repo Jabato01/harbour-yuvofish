@@ -53,6 +53,8 @@ Dialog {
             recurrence_rule: rule,
             recurrence_from_completion: fromCompletion.checked
         }
+        // The server takes a category key or nothing, never null.
+        if (!b.category) delete b.category
         if (parentId) b.parent_task_id = parentId
         var done = function () { Api.notifyChanged("tasks"); dialog.saved() }
         if (isNew) Api.post("/api/v1/tasks", b, done)

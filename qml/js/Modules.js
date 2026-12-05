@@ -7,7 +7,9 @@
 // Field types: text, multiline, number, integer, money (sent as is), cents
 // (shown in units, sent as cents), date, time, datetime, bool, flag (0/1),
 // color, enum (options), member, members, url, email, phone, password, json.
+// decimal (a number sent as text with a dot, "12.50", for routes that want it so).
 // Field options: required, defaultToday, defaultNow, defaultHoursAhead (n),
+// example (a valid sample value, used by tools/apicheck.js),
 // utc (a datetime sent as "YYYY-MM-DDTHH:MM:SSZ" and shown in local time).
 
 function opt(values) {
@@ -21,6 +23,13 @@ function opt(values) {
 
 var VISIBILITY = opt(["all", "assignees", "private"])
 var VISIBILITY_SIMPLE = opt(["all", "private"])
+// Visibility lists of the modules that use their own words.
+var VIS_BUDGET = opt(["shared", "shared_amount", "private"])
+var VIS_SHARED = opt(["shared", "private"])
+var VIS_HEALTH = opt(["family", "private"])
+var VIS_DOCUMENTS = opt(["family", "restricted", "private"])
+// Split expenses: the older categories and the "how to split" choices.
+var SPLIT_CATEGORIES = opt(["general", "groceries", "rent", "utilities", "baby", "pets", "school", "travel", "shopping", "subscriptions", "health", "home"])
 
 var collections = {
     contacts: {
@@ -56,7 +65,11 @@ var collections = {
         titleField: "name",
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
-            { key: "color", label: "Colour", type: "color" }
+            { key: "color", label: "Colour", type: "enum", options: [
+                { value: "var(--color-accent)", text: "accent" }, { value: "var(--color-success)", text: "green" },
+                { value: "var(--color-warning)", text: "orange" }, { value: "var(--color-danger)", text: "red" },
+                { value: "var(--module-budget)", text: "budget colour" }, { value: "var(--module-meals)", text: "meals colour" },
+                { value: "var(--color-text-secondary)", text: "grey" } ] }
         ]
     },
     birthdays: {
@@ -69,9 +82,9 @@ var collections = {
         subtitleFields: ["next_date", "birth_date", "notes"],
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
-            { key: "birth_date", label: "Date of birth", type: "date" },
+            { key: "birth_date", label: "Date of birth", type: "date", required: true },
             { key: "year_unknown", label: "Year unknown", type: "bool" },
-            { key: "name_day", label: "Name day (MM-DD)", type: "text" },
+            { key: "name_day", label: "Name day (MM-DD)", type: "text", example: "06-24" },
             { key: "notes", label: "Notes", type: "multiline" }
         ],
         extraViews: [
@@ -95,7 +108,7 @@ var collections = {
             { key: "category", label: "Category", type: "remoteEnum", source: "/api/v1/budget/categories", valueField: "key", textField: "name" },
             { key: "subcategory", label: "Subcategory", type: "text" },
             { key: "account_id", label: "Account", type: "remoteEnum", source: "/api/v1/budget/accounts", valueField: "id", textField: "name" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY_SIMPLE },
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_BUDGET },
             { key: "is_recurring", label: "Recurring", type: "bool" },
             { key: "recurrence_rule", label: "Repetition (RRULE)", type: "text" }
         ],
@@ -184,10 +197,11 @@ var collections = {
             { key: "borrower", label: "Borrower", type: "text" },
             { key: "total_amount", label: "Total amount", type: "number", required: true },
             { key: "installment_count", label: "Number of instalments", type: "integer" },
-            { key: "start_month", label: "First month (YYYY-MM)", type: "text" },
-            { key: "interest_mode", label: "Interest mode", type: "text" },
+            { key: "direction", label: "Direction", type: "enum", options: opt(["lent", "borrowed"]) },
+            { key: "start_month", label: "First month (YYYY-MM)", type: "text", example: "2026-01" },
+            { key: "interest_mode", label: "Interest mode", type: "enum", options: opt(["none", "fixed", "variable", "fixed_then_variable"]) },
             { key: "account_id", label: "Account", type: "remoteEnum", source: "/api/v1/budget/accounts", valueField: "id", textField: "name" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY_SIMPLE },
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_SHARED },
             { key: "notes", label: "Notes", type: "multiline" }
         ],
         itemActions: [
@@ -238,7 +252,7 @@ var collections = {
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
             { key: "quantity", label: "Quantity", type: "number" },
-            { key: "unit", label: "Unit", type: "text" },
+            { key: "unit", label: "Unit", type: "enum", options: opt(["pcs", "g", "kg", "ml", "l", "pkg", "can", "bottle", "jar", "bag"]) },
             { key: "min_quantity", label: "Minimum stock", type: "number" },
             { key: "expires_on", label: "Best before", type: "date" },
             { key: "location_id", label: "Location", type: "remoteEnum", source: "/api/v1/pantry/locations", valueField: "id", textField: "name" },
@@ -279,11 +293,11 @@ var collections = {
             { key: "serial_number", label: "Serial number", type: "text" },
             { key: "category", label: "Category", type: "remoteEnum", source: "/api/v1/inventory/categories", valueField: "key", textField: "name" },
             { key: "location_id", label: "Location", type: "remoteEnum", source: "/api/v1/inventory/locations", valueField: "id", textField: "name" },
-            { key: "condition", label: "Condition", type: "text" },
-            { key: "status", label: "Status", type: "text" },
+            { key: "condition", label: "Condition", type: "enum", options: opt(["good", "new", "fair", "poor"]) },
+            { key: "status", label: "Status", type: "enum", options: opt(["active", "sold", "disposed", "lost"]) },
             { key: "purchase_date", label: "Purchase date", type: "date" },
             { key: "purchase_price", label: "Purchase price", type: "number" },
-            { key: "currency", label: "Currency", type: "text" },
+            { key: "currency", label: "Currency", type: "text", example: "EUR" },
             { key: "vendor", label: "Vendor", type: "text" },
             { key: "warranty_months", label: "Warranty (months)", type: "integer" },
             { key: "notes", label: "Notes", type: "multiline" }
@@ -301,13 +315,14 @@ var collections = {
         create: "/api/v1/inventory/items/{parent}/service-log",
         update: { method: "PUT", path: "/api/v1/inventory/items/{parent}/service-log/{id}" },
         remove: "/api/v1/inventory/items/{parent}/service-log/{id}",
-        titleField: "title",
-        subtitleFields: ["date", "cost", "notes"],
+        titleField: "label",
+        subtitleFields: ["performed_on", "vendor", "note"],
         fields: [
-            { key: "title", label: "What was done", type: "text", required: true },
-            { key: "date", label: "Date", type: "date", defaultToday: true },
-            { key: "cost", label: "Cost", type: "number" },
-            { key: "notes", label: "Notes", type: "multiline" }
+            { key: "label", label: "What was done", type: "text", required: true },
+            { key: "performed_on", label: "Date", type: "date", required: true, defaultToday: true },
+            { key: "vendor", label: "Vendor", type: "text" },
+            { key: "odometer", label: "Odometer", type: "integer" },
+            { key: "note", label: "Notes", type: "multiline" }
         ]
     },
     inventoryLocations: {
@@ -469,13 +484,13 @@ var collections = {
         fields: [ { key: "user_id", label: "Member", type: "member", required: true } ],
         itemActions: [
             { label: "Book money", method: "POST", path: "/api/v1/rewards/money/entries", bodyFrom: { user_id: "{user_id}" },
-              fields: [ { key: "direction", label: "Direction", type: "enum", options: opt(["credit", "debit"]) },
-                        { key: "amount", label: "Amount", type: "number", required: true },
-                        { key: "note", label: "Note", type: "text" } ] },
+              fields: [ { key: "direction", label: "Direction", type: "enum", options: opt(["credit", "debit"]), required: true },
+                        { key: "amount", label: "Amount", type: "decimal", required: true },
+                        { key: "reason", label: "Note", type: "text" } ] },
             { label: "Set allowance", method: "PUT", path: "/api/v1/rewards/money/plans/{user_id}",
-              fields: [ { key: "amount", label: "Amount", type: "number", required: true },
-                        { key: "frequency", label: "Frequency", type: "enum", options: opt(["weekly", "monthly"]) },
-                        { key: "anchor_day", label: "Day", type: "integer" },
+              fields: [ { key: "amount", label: "Amount", type: "decimal", required: true },
+                        { key: "frequency", label: "Frequency", type: "enum", options: opt(["weekly", "monthly"]), required: true },
+                        { key: "anchor_day", label: "Day (of the month, or 1 = Monday)", type: "integer", required: true },
                         { key: "paused", label: "Paused", type: "bool" } ] },
             { label: "Stop allowance", method: "DELETE", path: "/api/v1/rewards/money/plans/{user_id}", confirm: true }
         ],
@@ -497,8 +512,12 @@ var collections = {
         ],
         itemActions: [ { label: "Mark as done", method: "POST", path: "/api/v1/housekeeping/decay-tasks/{id}/complete", body: {} } ],
         listActions: [
-            { label: "Check in", method: "POST", path: "/api/v1/housekeeping/work-sessions/check-in", body: {} },
-            { label: "Check out", method: "POST", path: "/api/v1/housekeeping/work-sessions/check-out", body: {} },
+            { label: "Check in", method: "POST", path: "/api/v1/housekeeping/work-sessions/check-in", bodyFrom: { timezone: "{tz}" },
+              fields: [ { key: "worker_id", label: "Housekeeper", type: "remoteEnum", source: "/api/v1/housekeeping/workers", valueField: "id", textField: "display_name", required: true },
+                        { key: "daily_rate", label: "Rate of the visit", type: "number" } ] },
+            { label: "Check out", method: "POST", path: "/api/v1/housekeeping/work-sessions/check-out",
+              fields: [ { key: "worker_id", label: "Housekeeper", type: "remoteEnum", source: "/api/v1/housekeeping/workers", valueField: "id", textField: "display_name", required: true },
+                        { key: "extras", label: "Extras", type: "number" } ] },
             { label: "Request supplies", method: "POST", path: "/api/v1/housekeeping/supply-requests",
               fields: [ { key: "name", label: "What is needed", type: "text", required: true },
                         { key: "quantity", label: "Quantity", type: "text" },
@@ -533,11 +552,10 @@ var collections = {
         list: "/api/v1/housekeeping/maintenance-log",
         create: "/api/v1/housekeeping/maintenance-log",
         readOnly: false,
-        titleField: "title",
-        subtitleFields: ["date", "notes"],
+        titleField: "description",
+        subtitleFields: ["created_at", "user_name"],
         fields: [
-            { key: "title", label: "Title", type: "text", required: true },
-            { key: "notes", label: "Notes", type: "multiline" }
+            { key: "description", label: "What happened", type: "multiline", required: true }
         ]
     },
     health: {
@@ -549,12 +567,16 @@ var collections = {
         titleField: "type",
         subtitleFields: ["value_num", "unit", "measured_at"],
         fields: [
-            { key: "type", label: "Measurement", type: "enum", options: opt(["weight", "blood_pressure_systolic", "blood_pressure_diastolic", "pulse", "temperature", "blood_glucose", "oxygen_saturation", "height", "steps", "sleep_hours"]) },
-            { key: "value_num", label: "Value", type: "number", required: true },
+            { key: "type", label: "Measurement", type: "enum", required: true, options: [
+                { value: "weight", text: "weight" }, { value: "bp", text: "blood pressure" }, { value: "temp", text: "temperature" },
+                { value: "glucose", text: "blood glucose" }, { value: "spo2", text: "oxygen saturation" } ] },
+            { key: "value_num", label: "Value (blood pressure: systolic)", type: "number", required: true },
+            { key: "value_num2", label: "Diastolic (blood pressure)", type: "number" },
+            { key: "value_num3", label: "Pulse (blood pressure)", type: "number" },
             { key: "unit", label: "Unit", type: "text" },
-            { key: "measured_at", label: "Measured at", type: "datetime", defaultNow: true },
+            { key: "measured_at", label: "Measured at", type: "datetime", required: true, defaultNow: true },
             { key: "note", label: "Note", type: "text" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY_SIMPLE }
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_HEALTH }
         ],
         children: [
             { title: "Medications", collection: "medications", global: true },
@@ -584,7 +606,7 @@ var collections = {
             { key: "refill_threshold", label: "Refill threshold", type: "number" },
             { key: "active", label: "Active", type: "bool" },
             { key: "note", label: "Note", type: "multiline" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY_SIMPLE }
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_HEALTH }
         ],
         children: [
             { title: "Schedules", collection: "medicationSchedules" },
@@ -614,6 +636,7 @@ var collections = {
         titleField: "scheduled_at",
         subtitleFields: ["status", "taken_at"],
         fields: [
+            { key: "status", label: "Status", type: "enum", options: opt(["taken", "skipped", "pending"]), required: true },
             { key: "taken_at", label: "Taken at", type: "datetime", defaultNow: true },
             { key: "dose_qty", label: "Dose quantity", type: "number" },
             { key: "note", label: "Note", type: "text" }
@@ -640,7 +663,7 @@ var collections = {
             { key: "calories", label: "Calories", type: "integer" },
             { key: "intensity", label: "Intensity", type: "enum", options: opt(["low", "medium", "high"]) },
             { key: "note", label: "Note", type: "text" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY_SIMPLE }
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_HEALTH }
         ]
     },
     labs: {
@@ -656,7 +679,7 @@ var collections = {
             { key: "lab_name", label: "Laboratory", type: "text", required: true },
             { key: "report_date", label: "Report date", type: "date", defaultToday: true },
             { key: "note", label: "Note", type: "multiline" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY_SIMPLE }
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_HEALTH }
         ],
         itemActions: [
             { label: "Add result", method: "POST", path: "/api/v1/health/labs/{id}/results",
@@ -674,7 +697,12 @@ var collections = {
         titleField: "start_at",
         subtitleFields: ["end_at", "goal_minutes"],
         listActions: [
-            { label: "Start or stop fasting", method: "POST", path: "/api/v1/health/fasting", body: {} }
+            { label: "Start fasting", method: "POST", path: "/api/v1/health/fasting", bodyFrom: { start_tzid: "{tz}" },
+              fields: [ { key: "goal_minutes", label: "Goal (minutes, at least 60)", type: "integer", example: 960 } ] }
+        ],
+        itemActions: [
+            { label: "Finish fasting", method: "POST", path: "/api/v1/health/fasting/{id}/finish", bodyFrom: { expected_revision: "{revision}" } },
+            { label: "Delete", method: "DELETE", path: "/api/v1/health/fasting/{id}?expected_revision={revision}", confirm: true }
         ],
         extraViews: [
             { title: "Current state", path: "/api/v1/health/fasting/state" },
@@ -705,7 +733,7 @@ var collections = {
         subtitleFields: ["short_code", "start_time", "end_time"],
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
-            { key: "short_code", label: "Short code", type: "text" },
+            { key: "short_code", label: "Short code", type: "text", example: "N" },
             { key: "start_time", label: "Start", type: "time" },
             { key: "end_time", label: "End", type: "time" },
             { key: "color", label: "Colour", type: "color" },
@@ -767,13 +795,13 @@ var collections = {
         subtitleFields: ["category", "original_name", "expires_at"],
         download: { path: "/api/v1/documents/{id}/download", nameField: "original_name" },
         fields: [
-            { key: "content_data", label: "File", type: "file", createOnly: true, nameKey: "original_name" },
+            { key: "content_data", label: "File", type: "file", createOnly: true, required: true, nameKey: "original_name" },
             { key: "name", label: "Name", type: "text", required: true },
             { key: "description", label: "Description", type: "multiline" },
-            { key: "category", label: "Category", type: "text" },
+            { key: "category", label: "Category", type: "enum", options: opt(["other", "medical", "school", "identity", "insurance", "finance", "home", "vehicle", "legal", "travel", "pets", "warranty", "taxes", "work"]) },
             { key: "folder_id", label: "Folder", type: "remoteEnum", source: "/api/v1/documents/folders", valueField: "id", textField: "name" },
             { key: "expires_at", label: "Expires", type: "date" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VISIBILITY }
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_DOCUMENTS }
         ],
         itemActions: [
             { label: "Archive", method: "PATCH", path: "/api/v1/documents/{id}/archive", body: { archived: true } },
@@ -804,8 +832,9 @@ var collections = {
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
             { key: "description", label: "Description", type: "multiline" },
-            { key: "default_currency", label: "Currency", type: "text" },
-            { key: "default_split_method", label: "Split method", type: "enum", options: opt(["equal", "shares", "percent", "exact"]) }
+            { key: "type", label: "Kind", type: "enum", options: opt(["general", "household", "couple", "travel", "event", "shopping"]) },
+            { key: "default_currency", label: "Currency (EUR, USD, ...)", type: "text", example: "EUR" },
+            { key: "default_split_method", label: "Split method", type: "enum", options: opt(["equal", "shares", "percentage", "exact"]) }
         ],
         itemActions: [
             { label: "Archive", method: "POST", path: "/api/v1/split-expenses/groups/{id}/archive", body: {} },
@@ -825,15 +854,16 @@ var collections = {
         create: "/api/v1/split-expenses/groups/{parent}/expenses",
         update: { method: "PUT", path: "/api/v1/split-expenses/expenses/{id}" },
         remove: "/api/v1/split-expenses/expenses/{id}",
-        titleField: "description",
-        subtitleFields: ["amount", "currency", "date", "payer_name"],
+        titleField: "title",
+        subtitleFields: ["amount", "currency", "expense_date", "payer_name"],
         fields: [
-            { key: "description", label: "Description", type: "text", required: true },
-            { key: "amount", label: "Amount", type: "number", required: true },
-            { key: "currency", label: "Currency", type: "text" },
-            { key: "date", label: "Date", type: "date", defaultToday: true },
-            { key: "payer_id", label: "Paid by", type: "member", required: true },
-            { key: "category", label: "Category", type: "text" }
+            { key: "title", label: "What", type: "text", required: true },
+            { key: "amount", label: "Amount", type: "decimal", required: true },
+            { key: "currency", label: "Currency (EUR, USD, ...)", type: "text", example: "EUR" },
+            { key: "expense_date", label: "Date", type: "date", defaultToday: true },
+            { key: "payer_id", label: "Paid by", type: "member" },
+            { key: "category", label: "Category", type: "enum", options: SPLIT_CATEGORIES },
+            { key: "description", label: "Note", type: "multiline" }
         ],
         itemActions: [
             { label: "Comment", method: "POST", path: "/api/v1/split-expenses/expenses/{id}/comments",
@@ -851,6 +881,8 @@ var collections = {
         listActions: [
             { label: "Invite a guest", method: "POST", path: "/api/v1/split-expenses/groups/{parent}/guests",
               fields: [ { key: "display_name", label: "Name", type: "text", required: true },
+                        { key: "password", label: "Password (at least 8 characters)", type: "password", required: true },
+                        { key: "username", label: "Username", type: "text" },
                         { key: "email", label: "E-mail", type: "email" },
                         { key: "phone", label: "Phone", type: "phone" } ] }
         ]
@@ -861,14 +893,16 @@ var collections = {
         create: "/api/v1/split-expenses/groups/{parent}/recurring",
         update: { method: "PUT", path: "/api/v1/split-expenses/recurring/{id}" },
         remove: "/api/v1/split-expenses/recurring/{id}",
-        titleField: "description",
-        subtitleFields: ["amount", "recurrence_rule"],
+        titleField: "title",
+        subtitleFields: ["amount", "frequency", "next_run_date"],
         fields: [
-            { key: "description", label: "Description", type: "text", required: true },
-            { key: "amount", label: "Amount", type: "number", required: true },
-            { key: "payer_id", label: "Paid by", type: "member", required: true },
-            { key: "start_date", label: "Start", type: "date", defaultToday: true },
-            { key: "recurrence_rule", label: "Repetition (RRULE)", type: "text" }
+            { key: "title", label: "What", type: "text", required: true },
+            { key: "amount", label: "Amount", type: "decimal", required: true },
+            { key: "frequency", label: "Frequency", type: "enum", options: opt(["monthly", "weekly", "yearly"]), required: true },
+            { key: "payer_id", label: "Paid by", type: "member" },
+            { key: "next_run_date", label: "First date", type: "date", defaultToday: true },
+            { key: "category", label: "Category", type: "enum", options: SPLIT_CATEGORIES },
+            { key: "description", label: "Note", type: "multiline" }
         ],
         itemActions: [ { label: "Pause or resume", method: "POST", path: "/api/v1/split-expenses/recurring/{id}/pause", body: {} } ]
     },
@@ -878,8 +912,8 @@ var collections = {
         fields: [
             { key: "payer_id", label: "Who pays", type: "member", required: true },
             { key: "payee_id", label: "Who receives", type: "member", required: true },
-            { key: "amount", label: "Amount", type: "number", required: true },
-            { key: "currency", label: "Currency", type: "text" },
+            { key: "amount", label: "Amount", type: "decimal", required: true },
+            { key: "currency", label: "Currency (EUR, USD, ...)", type: "text", example: "EUR" },
             { key: "notes", label: "Notes", type: "text" }
         ]
     },
@@ -990,7 +1024,7 @@ var collections = {
         subtitleFields: ["created_at", "expires_at", "revoked_at"],
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
-            { key: "expires_at", label: "Expires", type: "date" },
+            { key: "expires_at", label: "Expires", type: "datetime", utc: true },
             { key: "subject_user_id", label: "Acts as", type: "member" }
         ],
         itemActions: [ { label: "Remove for good", method: "POST", path: "/api/v1/auth/api-tokens/{id}/remove", body: {} } ],
@@ -1054,11 +1088,11 @@ var collections = {
         create: "/api/v1/displays",
         update: { method: "PATCH", path: "/api/v1/displays/{id}" },
         remove: "/api/v1/displays/{id}",
-        titleField: "label",
-        subtitleFields: ["display_name"],
+        titleField: "display_name",
+        subtitleFields: ["show_screensaver"],
         fields: [
-            { key: "label", label: "Label", type: "text", required: true },
-            { key: "display_name", label: "Name shown", type: "text" }
+            { key: "display_name", label: "Name (for example Kitchen)", type: "text", required: true, createOnly: true },
+            { key: "show_screensaver", label: "Photo screensaver", type: "bool" }
         ],
         itemActions: [ { label: "Issue a pairing code", method: "POST", path: "/api/v1/displays/{id}/pairing-code", body: {}, showResult: true } ]
     },

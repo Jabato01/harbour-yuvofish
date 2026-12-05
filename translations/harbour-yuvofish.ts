@@ -1069,6 +1069,34 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>accent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>green</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>orange</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>red</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>budget colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>meals colour</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>grey</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Birthdays</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1206,6 +1234,10 @@
     </message>
     <message>
         <source>Number of instalments</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Direction</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1349,7 +1381,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Cost</source>
+        <source>Odometer</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1501,10 +1533,6 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Direction</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>Set allowance</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1513,7 +1541,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Day</source>
+        <source>Day (of the month, or 1 = Monday)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1553,7 +1581,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Housekeeper</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Rate of the visit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Check out</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Extras</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1593,6 +1633,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>What happened</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Health</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1601,7 +1645,35 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Value</source>
+        <source>weight</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>blood pressure</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>temperature</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>blood glucose</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>oxygen saturation</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Value (blood pressure: systolic)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Diastolic (blood pressure)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Pulse (blood pressure)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1729,6 +1801,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Value</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Reference low</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1737,7 +1813,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Start or stop fasting</source>
+        <source>Start fasting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Goal (minutes, at least 60)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Finish fasting</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Delete</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1789,6 +1877,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Day</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Shift type</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1829,6 +1921,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Kind</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency (EUR, USD, ...)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Split method</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1853,6 +1953,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>What</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Paid by</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1865,7 +1969,19 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Password (at least 8 characters)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Username</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Recurring expenses</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>First date</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2009,11 +2125,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Label</source>
+        <source>Name (for example Kitchen)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Name shown</source>
+        <source>Photo screensaver</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2077,6 +2193,70 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>shared</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>shared amount</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>family</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>restricted</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>general</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>groceries</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>rent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>utilities</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>baby</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>pets</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>school</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>travel</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>shopping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>subscriptions</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>health</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>home</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>checking</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2109,6 +2289,30 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>lent</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>borrowed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>none</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>fixed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>variable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>fixed then variable</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>weekly</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2125,6 +2329,78 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>pcs</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>g</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>kg</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>ml</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>l</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>pkg</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>can</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bottle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>jar</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>bag</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>good</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>new</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>fair</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>poor</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>active</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>sold</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>disposed</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>lost</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>monthly fixed day</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2137,43 +2413,15 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>weight</source>
+        <source>taken</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>blood pressure systolic</source>
+        <source>skipped</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>blood pressure diastolic</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>pulse</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>temperature</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>blood glucose</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>oxygen saturation</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>height</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>steps</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>sleep hours</source>
+        <source>pending</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2189,6 +2437,54 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>medical</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>identity</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>insurance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>finance</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>vehicle</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>legal</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>warranty</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>taxes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>work</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>household</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>couple</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>event</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>equal</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2197,7 +2493,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>percent</source>
+        <source>percentage</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2218,10 +2514,6 @@
     </message>
     <message>
         <source>away</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>household</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2282,10 +2574,6 @@
     </message>
     <message>
         <source>Recipient</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Username</source>
         <translation type="unfinished"></translation>
     </message>
 </context>

@@ -5,8 +5,8 @@ import "../js/Util.js" as Util
 
 // Runs a configured action { label, method, path, body, bodyFrom, fields,
 // confirm, showResult } against a record. Placeholders like {id} in path
-// and bodyFrom take the record's values, {parent} the parent id and
-// {server} the server address.
+// and bodyFrom take the record's values, {parent} the parent id,
+// {server} the server address and {tz} the phone's time zone (IANA name).
 QtObject {
     id: runner
     property var remorseHost: null   // an Item to show a remorse timer in
@@ -16,6 +16,7 @@ QtObject {
         if (record) for (var k in record) p[k] = record[k]
         p.parent = parentId
         p.server = client.serverUrl
+        p.tz = client.timeZoneId()
         return p
     }
 

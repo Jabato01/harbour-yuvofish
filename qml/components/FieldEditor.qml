@@ -64,7 +64,7 @@ Item {
             echoMode: root.field.type === "password" ? TextInput.Password : TextInput.Normal
             inputMethodHints: {
                 switch (root.field.type) {
-                case "number": case "money": case "cents": return Qt.ImhFormattedNumbersOnly
+                case "number": case "money": case "cents": case "decimal": return Qt.ImhFormattedNumbersOnly
                 case "integer": return Qt.ImhDigitsOnly
                 case "url": return Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
                 case "email": return Qt.ImhEmailCharactersOnly
@@ -77,6 +77,7 @@ Item {
                 if (text === "") root.fieldValue = ""
                 else if (t === "number" || t === "money") root.fieldValue = Number(text.replace(",", "."))
                 else if (t === "integer") root.fieldValue = parseInt(text, 10)
+                else if (t === "decimal") root.fieldValue = text.replace(",", ".").replace(/\s/g, "")
                 else root.fieldValue = text
             }
         }

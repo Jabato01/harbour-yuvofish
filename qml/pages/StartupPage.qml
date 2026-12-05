@@ -15,7 +15,14 @@ Page {
         }
         Api.loadVersion()
         Api.restore(function (ok, networkError) {
-            if (ok)
+            // Developer self-test: set "dev/selftest=true" in the settings file;
+            // it runs once (Sailjail allows no extra command-line arguments).
+            var selfTest = String(client.value("dev/selftest", "false")) === "true"
+            if (ok && selfTest) {
+                client.setValue("dev/selftest", "false")
+                pageStack.replace(Qt.resolvedUrl("SelfTestPage.qml"), {}, PageStackAction.Immediate)
+            }
+            else if (ok)
                 pageStack.replace(Qt.resolvedUrl("MainPage.qml"), {}, PageStackAction.Immediate)
             else if (networkError)
                 page.problem = networkError

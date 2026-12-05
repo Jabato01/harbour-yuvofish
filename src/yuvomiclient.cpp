@@ -16,6 +16,7 @@
 #include <QNetworkRequest>
 #include <QStandardPaths>
 #include <QTimer>
+#include <QTimeZone>
 #include <QUuid>
 
 #ifndef APP_VERSION
@@ -409,4 +410,9 @@ QVariant YuvomiClient::value(const QString &key, const QVariant &defaultValue) c
 void YuvomiClient::setValue(const QString &key, const QVariant &value)
 {
     m_settings.setValue(QStringLiteral("app/") + key, value);
+}
+
+QString YuvomiClient::timeZoneId() const
+{
+    return QString::fromUtf8(QTimeZone::systemTimeZoneId());
 }

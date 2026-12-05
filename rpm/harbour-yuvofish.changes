@@ -1,5 +1,13 @@
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-3
 - SailfishOS:Chum metadata: package icon, bug tracker, AI-use rating.
+- Fix 25 forms the server refused: health (measurement keys, visibility),
+  split expenses (amounts as text, title, frequency), documents, inventory,
+  pantry, loans, budget, birthdays, service log, maintenance log, pocket
+  money, housekeeping check-in/out, fasting, medication logs, displays,
+  API token expiry, contact category colours; tasks without a category.
+- tools/apicheck.js checks every form against the server's OpenAPI document.
+- Developer self-test (dev/selftest=true in the settings) creates, edits and
+  deletes one record per section.
 
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-2
 - Keep the token, device credential and cookies in Sailfish Secrets instead of
