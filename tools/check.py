@@ -7,6 +7,8 @@
 - every Qt.resolvedUrl("X.qml") target exists
 - every capitalised type used in a .qml file is known (Silica/QtQuick or ours)
 - no custom property shadows a property of Item/Page (data, status, ...)
+- no JavaScript newer than ES5 and no API newer than Qt 5.6 (the phone's Qt):
+  node accepts ES6, the phone's QML engine does not
 
     python3 tools/check.py
 """
@@ -145,6 +147,19 @@ def match_brace(text, start):
     return None
 
 
+ES6_RE = re.compile(r"=>|\blet\s|\bconst\s|`|\.includes\(|\.startsWith\(|\.endsWith\(|\.padStart\(|\.padEnd\("
+                    r"|Object\.(?:assign|values|entries)|\.find(?:Index)?\(|Array\.from|\.repeat\(|Number\.is"
+                    r"|\.fill\(|(?:top|bottom|left|right)Padding|Qt\.labs|\.\.\.[A-Za-z]|Qt\.callLater"
+                    r"|\bclass\s+\w+\s*\{|\bfor\s*\(\s*(?:var\s+)?\w+\s+of\b")
+
+
+def es5_check(path, text):
+    for i, line in enumerate(strip_strings_and_comments(text).split("\n"), 1):
+        m = ES6_RE.search(line)
+        if m:
+            errors.append("%s:%d: not available in Qt 5.6: %s" % (path, i, m.group(0)))
+
+
 def node_check(code, label):
     with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False) as f:
         f.write(code)
@@ -158,11 +173,14 @@ def node_check(code, label):
 
 def main():
     names = ours()
+    components = set(f[:-4] for f in os.listdir(os.path.join(QML, "components")) if f.endswith(".qml"))
     for dirpath, _, files in os.walk(QML):
         for f in sorted(files):
             path = os.path.join(dirpath, f)
             rel = os.path.relpath(path, ROOT)
             text = open(path, encoding="utf-8").read()
+            if f.endswith((".js", ".qml")) and f not in ("Catalog.js", "TranslatableStrings.js"):
+                es5_check(rel, text)
             if f.endswith(".js"):
                 node_check(text.replace(".pragma library", ""), rel)
                 continue
@@ -176,6 +194,11 @@ def main():
                 if not os.path.exists(target):
                     errors.append("%s: missing %s" % (rel, m.group(1)))
             code_only = strip_strings_and_comments(text)
+            ours_here = set(os.listdir(dirpath))
+            for m in re.finditer(r"^\s*([A-Z]\w*)\s*\{", code_only, re.M):
+                t = m.group(1)
+                if t in components and t + ".qml" not in ours_here and '"../components"' not in text and '"components"' not in text:
+                    errors.append("%s: uses %s without import \"../components\"" % (rel, t))
             for m in re.finditer(r"^\s*([A-Z]\w*)\s*\{", code_only, re.M):
                 t = m.group(1)
                 if t not in KNOWN_TYPES and t not in names:

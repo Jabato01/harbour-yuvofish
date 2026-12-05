@@ -24,7 +24,21 @@ Page {
         })
     }
 
-    Component.onCompleted: attempt()
+    // pageStack refuses to replace a page that is still being pushed, and
+    // replacing it from inside its own status change is a binding loop: wait
+    // until the initial page is on screen, then let the event loop run once.
+    property bool started: false
+    onStatusChanged: {
+        if (status === PageStatus.Active && !started) {
+            started = true
+            startTimer.start()
+        }
+    }
+    Timer {
+        id: startTimer
+        interval: 1
+        onTriggered: page.attempt()
+    }
 
     SilicaFlickable {
         anchors.fill: parent

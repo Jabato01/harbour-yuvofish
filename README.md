@@ -84,6 +84,14 @@ python3 tools/check.py
 Static checks of the QML/JS (needs `node`): syntax of every JS block, brackets,
 page links, unknown types, shadowed properties.
 
+It also flags JavaScript newer than ES5 and APIs newer than Qt 5.6, which the
+phone's QML engine rejects, and components used without `import "../components"`.
+
+`tools/qmlcheck/` is a small Qt program that compiles every QML file of the
+installed app with the device's own Qt and Silica. Build it in the SDK target
+(`sb2 qmake && sb2 make`), copy it to the phone and run
+`/tmp/qmlcheck /usr/share/harbour-yuvomi/qml` as `defaultuser`.
+
 ```bash
 python3 tools/i18n.py extract es
 ```

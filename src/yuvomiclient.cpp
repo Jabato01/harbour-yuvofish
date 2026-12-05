@@ -2,6 +2,7 @@
 #include "cookiestore.h"
 #include "networkfactory.h"
 
+#include <QBuffer>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
@@ -158,7 +159,14 @@ QNetworkReply *YuvomiClient::startRequest(const Call &call)
         return m_nam->post(req, call.body);
     if (call.method == QLatin1String("PUT"))
         return m_nam->put(req, call.body);
-    return m_nam->sendCustomRequest(req, call.method.toLatin1(), call.body);
+    // Qt 5.6 has no sendCustomRequest(QByteArray) overload: hand it a buffer
+    // that is deleted together with the reply.
+    QBuffer *buffer = new QBuffer;
+    buffer->setData(call.body);
+    buffer->open(QIODevice::ReadOnly);
+    QNetworkReply *reply = m_nam->sendCustomRequest(req, call.method.toLatin1(), buffer);
+    buffer->setParent(reply);
+    return reply;
 }
 
 void YuvomiClient::send(const Call &call)

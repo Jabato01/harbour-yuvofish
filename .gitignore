@@ -12,3 +12,8 @@ harbour-yuvomi
 !harbour-yuvomi.*
 translations/*.qm
 .DS_Store
+tools/qmlcheck/qmlcheck
+tools/qmlcheck/*.o
+tools/qmlcheck/moc_*
+tools/qmlcheck/*.moc
+tools/qmlcheck/Makefile
