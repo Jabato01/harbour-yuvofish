@@ -653,5 +653,8 @@
 "The address must start with https://": "La dirección debe empezar por https://",
 "Over the internet the address must use https://; with http:// your password and token would travel unencrypted": "Por internet la dirección debe usar https://; con http:// tu contraseña y tu token viajarían sin cifrar",
 "Signed out here, but the token could not be revoked: revoke it in the Yuvomi web app (Settings → API tokens).": "Sesión cerrada en el teléfono, pero el token no se pudo revocar: revócalo en la web de Yuvomi (Ajustes → Tokens de API).",
-"Signed out and the token revoked": "Sesión cerrada y token revocado"
+"Signed out and the token revoked": "Sesión cerrada y token revocado",
+"Copied without secrets; the clipboard is cleared in a minute": "Copiado sin secretos; el portapapeles se vacía en un minuto",
+"Sending DELETE": "Enviando DELETE",
+"Only the configured server can be reached": "Solo se puede acceder al servidor configurado"
 }

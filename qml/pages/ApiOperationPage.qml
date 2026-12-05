@@ -18,6 +18,33 @@ Page {
     property bool sending: false
     property int httpStatus: -1
     property string response: ""
+    property var responseData: null
+    property string copied: ""
+
+    // The clipboard is shared by every app: what this page put there is
+    // removed again after a minute.
+    Timer {
+        id: clipboardTimer
+        interval: 60000
+        onTriggered: if (Clipboard.text === page.copied) Clipboard.text = ""
+    }
+
+    function copyAnswer() {
+        var text = page.response
+        if (page.responseData !== null)
+            text = JSON.stringify(Util.redactSecrets(page.responseData), null, 2)
+        Clipboard.text = text
+        page.copied = text
+        clipboardTimer.restart()
+        Api.info(qsTr("Copied without secrets; the clipboard is cleared in a minute"))
+    }
+
+    function confirmAndSend() {
+        if (method === "DELETE")
+            Remorse.popupAction(page, qsTr("Sending DELETE"), send)
+        else
+            send()
+    }
 
     ListModel { id: paramValues }
 
@@ -42,7 +69,8 @@ Page {
             sending = false
             page.httpStatus = st
             var pretty = text
-            try { pretty = JSON.stringify(JSON.parse(text), null, 2) } catch (e) {}
+            page.responseData = null
+            try { page.responseData = JSON.parse(text); pretty = JSON.stringify(page.responseData, null, 2) } catch (e) {}
             page.response = (err ? err + "\n\n" : "") + pretty
         })
     }
@@ -64,11 +92,11 @@ Page {
             MenuItem {
                 text: qsTr("Copy the answer")
                 enabled: page.response !== ""
-                onClicked: Clipboard.text = page.response
+                onClicked: page.copyAnswer()
             }
             MenuItem {
                 text: page.method === "GET" ? qsTr("Send") : qsTr("Send – this changes data")
-                onClicked: page.send()
+                onClicked: page.confirmAndSend()
             }
         }
 
@@ -114,7 +142,7 @@ Page {
                 anchors.horizontalCenter: parent.horizontalCenter
                 text: qsTr("Send")
                 enabled: !page.sending
-                onClicked: page.send()
+                onClicked: page.confirmAndSend()
             }
             BusyIndicator { anchors.horizontalCenter: parent.horizontalCenter; running: page.sending; visible: running }
             SectionHeader { text: page.httpStatus >= 0 ? qsTr("Answer: HTTP %1").arg(page.httpStatus) : ""; visible: page.httpStatus >= 0 }

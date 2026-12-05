@@ -1,7 +1,9 @@
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-2
 - Keep the token, device credential and cookies in Sailfish Secrets instead of
   plain files; migrate and delete the old files.
-- Send credentials only to the configured server.
+- Reach only the configured server; block requests and images elsewhere.
+- API explorer: copy answers without secrets, clear the clipboard after a
+  minute, confirm DELETE; confirm deleting task comments.
 - Require https outside the local network; pin self-signed certificates.
 - Show server text as plain text; open only web and mail links.
 - Translate Yuvomi's German seed categories and pantry locations.

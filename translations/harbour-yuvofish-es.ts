@@ -91,6 +91,14 @@
 <context>
     <name>ApiOperationPage</name>
     <message>
+        <source>Copied without secrets; the clipboard is cleared in a minute</source>
+        <translation>Copiado sin secretos; el portapapeles se vacía en un minuto</translation>
+    </message>
+    <message>
+        <source>Sending DELETE</source>
+        <translation>Enviando DELETE</translation>
+    </message>
+    <message>
         <source>The body is not valid JSON</source>
         <translation>El cuerpo no es JSON válido</translation>
     </message>
@@ -3646,6 +3654,10 @@
     <message>
         <source>No server configured</source>
         <translation>No hay ningún servidor configurado</translation>
+    </message>
+    <message>
+        <source>Only the configured server can be reached</source>
+        <translation>Solo se puede acceder al servidor configurado</translation>
     </message>
     <message>
         <source>The server did not answer in time</source>

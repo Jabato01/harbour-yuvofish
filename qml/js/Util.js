@@ -100,6 +100,19 @@ function safeExternalUrl(u) {
     return /^(https?:\/\/|mailto:)/i.test(s) ? s : ""
 }
 
+// A copy of a JSON value with anything secret replaced, for the clipboard,
+// which every app on the phone can read.
+var SECRET_KEY = /(token|secret|password|passwd|credential|csrf|recovery|otp|totp|api_?key|private|cookie|authorization|^key$|^uri$|^qr)/i
+function redactSecrets(v) {
+    if (v === null || typeof v !== "object") return v
+    var out = Array.isArray(v) ? [] : {}
+    for (var k in v) {
+        if (!v.hasOwnProperty(k)) continue
+        out[k] = (!Array.isArray(v) && SECRET_KEY.test(k) && v[k] !== null && v[k] !== "") ? "***" : redactSecrets(v[k])
+    }
+    return out
+}
+
 function formatTime(s) {
     var d = parse(s)
     if (!d || !hasTime(s)) return ""

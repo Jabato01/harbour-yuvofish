@@ -49,8 +49,9 @@ For a server on your own network with a self-signed certificate, switch on
   before 0.1.0-2 kept them in plain files; they are moved and deleted on the
   first start. If Secrets cannot be used, nothing is written and you sign in
   again at each start (the profile page says which applies).
-- **Credentials go only to your server**: the token, cookies and CSRF token are
-  attached only to requests for the configured scheme, host and port.
+- **The app talks only to your server**: requests, images and avatars for any
+  other address are blocked, and the token, cookies and CSRF token are attached
+  only to requests for the configured scheme, host and port.
 - **https is required** over the internet; plain `http://` is accepted only for
   local-network addresses (192.168.x, 10.x, 172.16–31.x, 100.64/10, `.local`,
   `.lan`, `.home.arpa`).
@@ -58,7 +59,9 @@ For a server on your own network with a self-signed certificate, switch on
   your server, and only the first certificate seen (trust on first use): a
   different certificate later is refused.
 - Server text is shown as plain text (no HTML), and only `http(s)://` and
-  `mailto:` links from records are opened.
+  `mailto:` links from records are opened (in the browser, after you tap them).
+- The API explorer copies answers without tokens, passwords or codes, clears
+  the clipboard a minute later, and asks before sending a DELETE.
 - **Signing out with an API token revokes it** on the server when the token may
   do so (an administrator token); otherwise the app says to revoke it in the
   web app.
@@ -119,8 +122,8 @@ installed app with the device's own Qt and Silica. Build it in the SDK target
 `tools/nettest/` checks on a real device where credentials go, using the app's
 own network code: `server.py` runs a test server (https with a self-signed
 certificate as "your" server, http on another port as "another host"), and
-`nettest` checks that the token, cookies and CSRF token reach only the own
-server, that http is refused outside the local network, that a self-signed
+`nettest` checks that nothing but the own server is reached, that the token,
+cookies and CSRF token reach only the own server, that http is refused outside the local network, that a self-signed
 certificate is refused unless allowed and then pinned, and that a different
 certificate later is refused. Build it in the SDK target like qmlcheck, start
 `server.py --cert a` (reachable from the phone as localhost:18443 and
@@ -187,6 +190,7 @@ operación que no tenga pantalla propia.
 
 Las credenciales (token, credencial de dispositivo y cookies de sesión) se guardan
 cifradas en Sailfish Secrets, en una colección que solo YuvoFish puede abrir y que se
-desbloquea con el bloqueo del teléfono. Solo se envían a tu servidor, se exige https
+desbloquea con el bloqueo del teléfono. La app solo se conecta a tu servidor (se bloquean
+peticiones e imágenes de cualquier otra dirección), se exige https
 fuera de la red local y los certificados autofirmados se fijan la primera vez. Cierra
 sesión o revoca el token desde la web si pierdes el teléfono.

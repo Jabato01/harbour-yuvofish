@@ -88,6 +88,14 @@
 <context>
     <name>ApiOperationPage</name>
     <message>
+        <source>Copied without secrets; the clipboard is cleared in a minute</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sending DELETE</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The body is not valid JSON</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3606,6 +3614,10 @@
     </message>
     <message>
         <source>No server configured</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Only the configured server can be reached</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

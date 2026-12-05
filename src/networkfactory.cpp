@@ -64,6 +64,15 @@ QNetworkReply *YuvomiNetworkManager::createRequest(Operation op, const QNetworkR
                                                    QIODevice *outgoingData)
 {
     NetworkSettings *s = NetworkSettings::instance();
+    const QString scheme = request.url().scheme();
+    // The app talks to one server only. Anything else on the network (an
+    // avatar or picture hosted elsewhere, a link in a record) is not fetched:
+    // it would tell that host who opened what, and from where.
+    if ((scheme == QLatin1String("http") || scheme == QLatin1String("https")) && !s->isServerUrl(request.url())) {
+        QNetworkRequest blocked(request);
+        blocked.setUrl(QUrl(QStringLiteral("blocked:other-host")));
+        return QNetworkAccessManager::createRequest(op, blocked, outgoingData);
+    }
     if (s->isServerUrl(request.url()) && !request.hasRawHeader("Authorization")) {
         const QByteArray bearer = s->bearer();
         if (!bearer.isEmpty()) {

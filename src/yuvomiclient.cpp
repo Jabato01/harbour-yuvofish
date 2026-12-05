@@ -229,10 +229,19 @@ QNetworkReply *YuvomiClient::startRequest(const Call &call)
 
 void YuvomiClient::send(const Call &call)
 {
-    if (m_server.isEmpty()) {
+    QString refusal;
+    if (m_server.isEmpty())
+        refusal = tr("No server configured");
+    else if (!NetworkSettings::instance()->isServerUrl(QUrl(absoluteUrl(call.path))))
+        refusal = tr("Only the configured server can be reached");
+    if (!refusal.isEmpty()) {
+        // Answer later, like a network reply, so callers never see the
+        // callback run before request() returns.
         QJSValue cb = call.callback;
-        if (cb.isCallable())
-            cb.call(QJSValueList() << 0 << QString() << tr("No server configured"));
+        QTimer::singleShot(0, this, [cb, refusal]() mutable {
+            if (cb.isCallable())
+                cb.call(QJSValueList() << 0 << QString() << refusal);
+        });
         return;
     }
     QNetworkReply *reply = startRequest(call);

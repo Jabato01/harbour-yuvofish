@@ -154,7 +154,12 @@ Page {
                     menu: ContextMenu {
                         MenuItem {
                             text: qsTr("Delete")
-                            onClicked: Api.del("/api/v1/tasks/" + page.taskId + "/comments/" + modelData.id, null, page.reload)
+                            onClicked: {
+                                var commentId = modelData.id
+                                Remorse.popupAction(page, qsTr("Deleted"), function () {
+                                    Api.del("/api/v1/tasks/" + page.taskId + "/comments/" + commentId, null, page.reload)
+                                })
+                            }
                         }
                     }
                 }

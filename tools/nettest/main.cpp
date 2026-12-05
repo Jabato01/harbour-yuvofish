@@ -6,7 +6,8 @@
  *   HOME=/tmp/nettest-home ./nettest phase1     # server.py --cert a
  *   HOME=/tmp/nettest-home ./nettest phase2     # server.py restarted with --cert b
  *
- * Exit status 0 when every check passed.
+ * Exit status 0 when every check passed. Afterwards server.py's output must
+ * show no request to "other-http": blocked requests never leave the phone.
  */
 #include "networkfactory.h"
 #include "yuvomiclient.h"
@@ -113,13 +114,13 @@ static void phase1(QJSEngine &js, YuvomiClient &client)
 
     // Another host: never the token.
     a = call(js, client, QStringLiteral("GET"), kOtherHttp + QStringLiteral("/api/v1/echo"));
-    check(a.status == 200 && !a.seen.value(QStringLiteral("auth")).toBool(), "another host (http) does not get the token", describe(a));
+    check(a.status == 0 && a.seen.isEmpty(), "a request to another host is blocked", describe(a));
     a = call(js, client, QStringLiteral("POST"), kOtherHttp + QStringLiteral("/api/v1/echo"), QStringLiteral("{}"));
-    check(a.status == 200 && !a.seen.value(QStringLiteral("auth")).toBool(), "POST to another host does not get the token", describe(a));
+    check(a.status == 0 && a.seen.isEmpty(), "a POST to another host is blocked", describe(a));
     a = call(js, client, QStringLiteral("GET"), kOtherHttpsSameCert + QStringLiteral("/api/v1/echo"));
-    check(a.status == 0, "same server under another name: certificate not accepted", describe(a));
+    check(a.status == 0 && a.seen.isEmpty(), "the same server under another name is blocked", describe(a));
     a = viaImageManager(kOtherHttp + QStringLiteral("/image.png"));
-    check(a.status == 200 && !a.seen.value(QStringLiteral("auth")).toBool(), "image from another host does not get the token", describe(a));
+    check(a.status == 0 && a.seen.isEmpty(), "an image from another host is not fetched", describe(a));
     a = viaImageManager(kOwn + QStringLiteral("/api/v1/recipes/1/image"));
     check(a.status == 200 && a.seen.value(QStringLiteral("auth")).toBool(), "image from own server gets the token", describe(a));
 
@@ -132,8 +133,7 @@ static void phase1(QJSEngine &js, YuvomiClient &client)
     check(a.status == 200 && a.seen.value(QStringLiteral("cookie")).toBool() && a.seen.value(QStringLiteral("csrf")).toBool(),
           "own server gets session cookie and CSRF token", describe(a));
     a = call(js, client, QStringLiteral("POST"), kOtherHttp + QStringLiteral("/api/v1/echo"), QStringLiteral("{}"));
-    check(a.status == 200 && !a.seen.value(QStringLiteral("cookie")).toBool() && !a.seen.value(QStringLiteral("csrf")).toBool(),
-          "another host gets neither cookie nor CSRF token", describe(a));
+    check(a.status == 0 && a.seen.isEmpty(), "in session mode another host is blocked too", describe(a));
 
     // Sign-out forgets everything.
     client.clearCredentials();
