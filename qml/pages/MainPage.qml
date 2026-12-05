@@ -83,7 +83,7 @@ Page {
                     Label {
                         id: when
                         anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
-                        text: Util.formatDateTime(modelData.start_datetime)
+                        text: Util.formatEventStart(modelData)
                         font.pixelSize: Theme.fontSizeExtraSmall
                         color: Theme.secondaryColor
                     }
@@ -145,9 +145,21 @@ Page {
             SectionHeader { text: qsTr("Birthdays"); visible: page.list("birthdays").length > 0 }
             Repeater {
                 model: page.list("birthdays").slice(0, 3)
-                DetailItem {
-                    label: modelData.name
-                    value: modelData.days_until === 0 ? qsTr("Today") : qsTr("in %n day(s)", "", modelData.days_until || 0)
+                Item {
+                    width: column.width
+                    height: Theme.itemSizeExtraSmall
+                    Label {
+                        anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin; right: until.left; rightMargin: Theme.paddingSmall; verticalCenter: parent.verticalCenter }
+                        text: modelData.name
+                        truncationMode: TruncationMode.Fade
+                    }
+                    Label {
+                        id: until
+                        anchors { right: parent.right; rightMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
+                        text: modelData.days_until === 0 ? qsTr("Today") : qsTr("in %n day(s)", "", modelData.days_until || 0)
+                        color: modelData.days_until === 0 ? Theme.highlightColor : Theme.secondaryColor
+                        font.pixelSize: Theme.fontSizeExtraSmall
+                    }
                 }
             }
 

@@ -56,7 +56,7 @@ CoverBackground {
                 }
                 Label {
                     width: parent.width
-                    text: Util.formatDateTime(modelData.start_datetime)
+                    text: Util.formatEventStart(modelData)
                     font.pixelSize: Theme.fontSizeTiny
                     color: Theme.secondaryColor
                 }

@@ -65,6 +65,14 @@ function formatDateTime(s) {
     return Qt.formatDateTime(d, Qt.DefaultLocaleShortDate)
 }
 
+// When an event starts, as shown in lists: just the date for an all-day event
+// (the server may still send it as "YYYY-MM-DDT00:00").
+function formatEventStart(ev) {
+    if (!ev) return ""
+    if (truthy(ev.all_day)) return formatDate(ev.start_datetime)
+    return formatDateTime(ev.start_datetime)
+}
+
 function formatTime(s) {
     var d = parse(s)
     if (!d || !hasTime(s)) return ""

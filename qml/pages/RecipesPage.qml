@@ -84,7 +84,7 @@ Page {
                     anchors.fill: parent
                     visible: thumb.status !== Image.Ready
                     color: Theme.rgba(Theme.highlightBackgroundColor, 0.2)
-                    Image { anchors.centerIn: parent; source: "image://theme/icon-m-food" }
+                    Image { anchors.centerIn: parent; source: "image://theme/icon-m-note" }
                 }
             }
             Column {

@@ -7,6 +7,8 @@
 - every Qt.resolvedUrl("X.qml") target exists
 - every capitalised type used in a .qml file is known (Silica/QtQuick or ours)
 - no custom property shadows a property of Item/Page (data, status, ...)
+- every image://theme/icon-* exists on Sailfish OS 5 (tools/sailfish-icons.txt,
+  the theme's icon list taken from a phone)
 - no JavaScript newer than ES5 and no API newer than Qt 5.6 (the phone's Qt):
   node accepts ES6, the phone's QML engine does not
 
@@ -206,6 +208,14 @@ def main():
             for m in re.finditer(r"^\s*(?:readonly\s+)?property\s+\w+\s+(\w+)", text, re.M):
                 if m.group(1) in SHADOWED:
                     errors.append("%s: property '%s' shadows a built-in property" % (rel, m.group(1)))
+    icons = set(open(os.path.join(ROOT, "tools", "sailfish-icons.txt")).read().split())
+    for dirpath, _, files in os.walk(QML):
+        for f in files:
+            if f.endswith((".qml", ".js")):
+                text = open(os.path.join(dirpath, f), encoding="utf-8").read()
+                for m in re.finditer(r"image://theme/(icon-[a-z0-9-]+)", text):
+                    if m.group(1) not in icons:
+                        errors.append("%s: theme icon %s does not exist" % (os.path.relpath(os.path.join(dirpath, f), ROOT), m.group(1)))
     for e in errors:
         print(e)
     print("%d problem(s)" % len(errors))
