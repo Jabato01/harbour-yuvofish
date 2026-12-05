@@ -6,7 +6,7 @@ Dialog {
     id: dialog
     property string server
     property bool ignoreSsl
-    canAccept: emailField.text.length > 2
+    canAccept: emailField.text.length > 2 && !client.urlProblem(server)
 
     onAccepted: {
         client.configure(server, ignoreSsl)

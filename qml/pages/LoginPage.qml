@@ -26,6 +26,8 @@ Page {
 
     function signIn() {
         error = ""
+        var problem = client.urlProblem(serverField.text)
+        if (problem) { fail(problem); return }
         busy = true
         client.configure(serverField.text, sslSwitch.checked)
         Api.loadVersion(function (v) {
@@ -93,7 +95,7 @@ Page {
             TextSwitch {
                 id: sslSwitch
                 text: qsTr("Accept self-signed certificate")
-                description: qsTr("Only for a server on your own network whose certificate you trust.")
+                description: qsTr("Only for a server on your own network. The first certificate seen is remembered and any other one is refused.")
                 checked: client.ignoreSslErrors
                 enabled: !page.needsCode
             }
@@ -194,6 +196,16 @@ Page {
                     width: parent.width
                     label: qsTr("API token")
                 }
+            }
+
+            Label {
+                x: Theme.horizontalPageMargin
+                width: parent.width - 2 * x
+                visible: !client.secureStorage
+                wrapMode: Text.Wrap
+                color: Theme.secondaryHighlightColor
+                font.pixelSize: Theme.fontSizeSmall
+                text: qsTr("The encrypted Sailfish Secrets store is not available, so you will have to sign in again each time the app starts.")
             }
 
             Label {

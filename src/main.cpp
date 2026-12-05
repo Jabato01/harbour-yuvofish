@@ -8,6 +8,7 @@
 #include <QtQml>
 
 #include "networkfactory.h"
+#include "secretstore.h"
 #include "yuvomiclient.h"
 
 int main(int argc, char *argv[])
@@ -15,6 +16,10 @@ int main(int argc, char *argv[])
     QScopedPointer<QGuiApplication> app(SailfishApp::application(argc, argv));
     app->setOrganizationName(QStringLiteral("harbour-yuvofish"));
     app->setApplicationName(QStringLiteral("harbour-yuvofish"));
+
+    // Opens the encrypted credential store (and migrates plaintext credentials
+    // of older versions) before any network manager exists.
+    SecretStore::instance();
 
     QScopedPointer<QQuickView> view(SailfishApp::createView());
 

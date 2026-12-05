@@ -1,16 +1,19 @@
 Name:       harbour-yuvofish
 Summary:    YuvoFish, an unofficial Yuvomi family planner client
 Version:    0.1.0
-Release:    1
+Release:    2
 License:    MIT
 URL:        https://github.com/Jabato01/harbour-yuvofish
 Source0:    %{name}-%{version}.tar.bz2
 Requires:   sailfishsilica-qt5 >= 0.10.9
+Requires:   sailfishsecretsdaemon
+Requires:   sailfishsecretsdaemon-secretsplugins-default
 BuildRequires:  pkgconfig(sailfishapp) >= 1.0.2
 BuildRequires:  pkgconfig(Qt5Core)
 BuildRequires:  pkgconfig(Qt5Qml)
 BuildRequires:  pkgconfig(Qt5Quick)
 BuildRequires:  pkgconfig(Qt5Network)
+BuildRequires:  pkgconfig(sailfishsecrets)
 BuildRequires:  desktop-file-utils
 BuildRequires:  qt5-qttools-linguist
 

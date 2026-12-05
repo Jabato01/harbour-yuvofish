@@ -674,8 +674,8 @@
         <translation>Aceptar certificado autofirmado</translation>
     </message>
     <message>
-        <source>Only for a server on your own network whose certificate you trust.</source>
-        <translation>Solo para un servidor de tu propia red cuyo certificado sea de confianza.</translation>
+        <source>Only for a server on your own network. The first certificate seen is remembered and any other one is refused.</source>
+        <translation>Solo para un servidor de tu propia red. Se recuerda el primer certificado y se rechaza cualquier otro.</translation>
     </message>
     <message>
         <source>Sign in with</source>
@@ -716,6 +716,10 @@
     <message>
         <source>An API token reaches only the modules and rights it was created with.</source>
         <translation>Un token de API solo accede a los módulos y permisos con los que se creó.</translation>
+    </message>
+    <message>
+        <source>The encrypted Sailfish Secrets store is not available, so you will have to sign in again each time the app starts.</source>
+        <translation>El almacén cifrado Sailfish Secrets no está disponible, así que tendrás que iniciar sesión cada vez que abras la app.</translation>
     </message>
     <message>
         <source>Verify</source>
@@ -2527,6 +2531,18 @@
         <translation>Acceso</translation>
     </message>
     <message>
+        <source>Stored sign-in</source>
+        <translation>Sesión guardada</translation>
+    </message>
+    <message>
+        <source>Encrypted (Sailfish Secrets)</source>
+        <translation>Cifrada (Sailfish Secrets)</translation>
+    </message>
+    <message>
+        <source>Memory only, until the app closes</source>
+        <translation>Solo en memoria, hasta cerrar la app</translation>
+    </message>
+    <message>
         <source>Signed-in devices</source>
         <translation>Dispositivos con sesión</translation>
     </message>
@@ -3603,6 +3619,18 @@
 </context>
 <context>
     <name>YuvomiClient</name>
+    <message>
+        <source>This is not a valid address</source>
+        <translation>No es una dirección válida</translation>
+    </message>
+    <message>
+        <source>The address must start with https://</source>
+        <translation>La dirección debe empezar por https://</translation>
+    </message>
+    <message>
+        <source>Over the internet the address must use https://; with http:// your password and token would travel unencrypted</source>
+        <translation>Por internet la dirección debe usar https://; con http:// tu contraseña y tu token viajarían sin cifrar</translation>
+    </message>
     <message>
         <source>No server configured</source>
         <translation>No hay ningún servidor configurado</translation>

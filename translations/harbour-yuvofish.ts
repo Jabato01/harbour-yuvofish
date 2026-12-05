@@ -668,7 +668,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Only for a server on your own network whose certificate you trust.</source>
+        <source>Only for a server on your own network. The first certificate seen is remembered and any other one is refused.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -709,6 +709,10 @@
     </message>
     <message>
         <source>An API token reaches only the modules and rights it was created with.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The encrypted Sailfish Secrets store is not available, so you will have to sign in again each time the app starts.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2509,6 +2513,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Stored sign-in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Encrypted (Sailfish Secrets)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Memory only, until the app closes</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Signed-in devices</source>
         <translation type="unfinished"></translation>
     </message>
@@ -3564,6 +3580,18 @@
 </context>
 <context>
     <name>YuvomiClient</name>
+    <message>
+        <source>This is not a valid address</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The address must start with https://</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Over the internet the address must use https://; with http:// your password and token would travel unencrypted</source>
+        <translation type="unfinished"></translation>
+    </message>
     <message>
         <source>No server configured</source>
         <translation type="unfinished"></translation>

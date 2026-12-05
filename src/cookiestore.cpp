@@ -1,4 +1,5 @@
 #include "cookiestore.h"
+#include "secretstore.h"
 
 #include <QDateTime>
 #include <QDir>
@@ -12,43 +13,63 @@ CookieStore *CookieStore::instance()
     return &store;
 }
 
+static const QString kCookieSecret = QStringLiteral("cookies");
+
 CookieStore::CookieStore()
 {
-    QString dir = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation);
-    QDir().mkpath(dir);
-    m_file = dir + QStringLiteral("/cookies.txt");
+    // Versions before 0.1.0-2 kept the cookies in a plain file: move them
+    // into the secret store and delete the file.
+    m_legacyFile = QStandardPaths::writableLocation(QStandardPaths::AppDataLocation) + QStringLiteral("/cookies.txt");
     load();
 }
 
-void CookieStore::load()
+static QList<QNetworkCookie> parse(const QByteArray &raw)
 {
-    QFile f(m_file);
-    if (!f.open(QIODevice::ReadOnly))
-        return;
     QList<QNetworkCookie> cookies;
     const QDateTime now = QDateTime::currentDateTimeUtc();
-    while (!f.atEnd()) {
-        const QByteArray line = f.readLine().trimmed();
-        if (line.isEmpty())
+    foreach (const QByteArray &line, raw.split('\n')) {
+        if (line.trimmed().isEmpty())
             continue;
-        foreach (const QNetworkCookie &c, QNetworkCookie::parseCookies(line)) {
+        foreach (const QNetworkCookie &c, QNetworkCookie::parseCookies(line.trimmed())) {
             if (c.isSessionCookie() || c.expirationDate() > now)
                 cookies.append(c);
         }
     }
-    m_jar.setAllCookies(cookies);
+    return cookies;
+}
+
+void CookieStore::load()
+{
+    SecretStore *secrets = SecretStore::instance();
+    QFile legacy(m_legacyFile);
+    if (legacy.exists()) {
+        QByteArray raw;
+        if (legacy.open(QIODevice::ReadOnly)) {
+            raw = legacy.readAll();
+            legacy.close();
+        }
+        if (secrets->available())
+            secrets->store(kCookieSecret, raw);
+        legacy.remove();
+        m_jar.setAllCookies(parse(raw));
+        return;
+    }
+    m_jar.setAllCookies(parse(secrets->read(kCookieSecret)));
+}
+
+QByteArray CookieStore::serialize()
+{
+    QByteArray out;
+    foreach (const QNetworkCookie &c, m_jar.allCookies()) {
+        out += c.toRawForm(QNetworkCookie::Full);
+        out += '\n';
+    }
+    return out;
 }
 
 void CookieStore::save()
 {
-    QFile f(m_file);
-    if (!f.open(QIODevice::WriteOnly | QIODevice::Truncate))
-        return;
-    f.setPermissions(QFile::ReadOwner | QFile::WriteOwner);
-    foreach (const QNetworkCookie &c, m_jar.allCookies()) {
-        f.write(c.toRawForm(QNetworkCookie::Full));
-        f.write("\n");
-    }
+    SecretStore::instance()->storeLater(kCookieSecret, serialize());
 }
 
 QList<QNetworkCookie> CookieStore::cookiesForUrl(const QUrl &url)
@@ -70,7 +91,8 @@ void CookieStore::clear()
 {
     QMutexLocker lock(&m_mutex);
     m_jar.setAllCookies(QList<QNetworkCookie>());
-    QFile::remove(m_file);
+    QFile::remove(m_legacyFile);
+    SecretStore::instance()->storeLater(kCookieSecret, QByteArray());
 }
 
 SharedCookieJar::SharedCookieJar(QObject *parent)

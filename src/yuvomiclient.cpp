@@ -1,11 +1,13 @@
 #include "yuvomiclient.h"
 #include "cookiestore.h"
 #include "networkfactory.h"
+#include "secretstore.h"
 
 #include <QBuffer>
 #include <QDir>
 #include <QFile>
 #include <QFileInfo>
+#include <QHostAddress>
 #include <QJsonDocument>
 #include <QJsonObject>
 #include <QLocale>
@@ -32,7 +34,18 @@ YuvomiClient::YuvomiClient(QObject *parent)
     m_server = m_settings.value(QStringLiteral("server/url")).toString();
     m_ignoreSsl = m_settings.value(QStringLiteral("server/ignoreSsl"), false).toBool();
     m_authMode = m_settings.value(QStringLiteral("auth/mode"), QStringLiteral("session")).toString();
-    m_bearer = m_settings.value(QStringLiteral("auth/bearer")).toByteArray();
+    SecretStore *secrets = SecretStore::instance();
+    m_bearer = secrets->read(QStringLiteral("bearer"));
+    // Versions before 0.1.0-2 kept the bearer in the settings file in plain
+    // text: move it into the secret store and remove it from the file.
+    if (m_settings.contains(QStringLiteral("auth/bearer"))) {
+        const QByteArray legacy = m_settings.value(QStringLiteral("auth/bearer")).toByteArray();
+        if (m_bearer.isEmpty())
+            m_bearer = legacy;
+        secrets->store(QStringLiteral("bearer"), m_bearer);
+        m_settings.remove(QStringLiteral("auth/bearer"));
+        m_settings.sync();
+    }
     applyNetworkSettings();
 }
 
@@ -59,6 +72,8 @@ void YuvomiClient::configure(const QString &serverUrl, bool ignoreSslErrors)
         clearCredentials();
         m_server = url;
     }
+    if (ignoreSslErrors != m_ignoreSsl || !ignoreSslErrors)
+        m_settings.remove(QStringLiteral("server/pinnedCertificate"));
     m_ignoreSsl = ignoreSslErrors;
     m_settings.setValue(QStringLiteral("server/url"), m_server);
     m_settings.setValue(QStringLiteral("server/ignoreSsl"), m_ignoreSsl);
@@ -71,11 +86,9 @@ void YuvomiClient::setCredential(const QString &mode, const QString &bearer)
     m_authMode = mode;
     m_bearer = bearer.toUtf8();
     m_settings.setValue(QStringLiteral("auth/mode"), m_authMode);
-    if (m_bearer.isEmpty())
-        m_settings.remove(QStringLiteral("auth/bearer"));
-    else
-        m_settings.setValue(QStringLiteral("auth/bearer"), m_bearer);
     m_settings.sync();
+    // Kept only in memory when the secret store is not available.
+    SecretStore::instance()->store(QStringLiteral("bearer"), m_bearer);
     applyNetworkSettings();
     emit configChanged();
 }
@@ -91,7 +104,7 @@ void YuvomiClient::clearCredentials()
     m_csrf.clear();
     m_bearer.clear();
     m_authMode = QStringLiteral("session");
-    m_settings.remove(QStringLiteral("auth/bearer"));
+    SecretStore::instance()->remove(QStringLiteral("bearer"));
     m_settings.setValue(QStringLiteral("auth/mode"), m_authMode);
     m_settings.sync();
     CookieStore::instance()->clear();
@@ -103,6 +116,45 @@ bool YuvomiClient::isStateChanging(const QString &method)
 {
     const QString m = method.toUpper();
     return m != QLatin1String("GET") && m != QLatin1String("HEAD") && m != QLatin1String("OPTIONS");
+}
+
+bool YuvomiClient::secureStorage() const
+{
+    return SecretStore::instance()->available();
+}
+
+static bool isPrivateHost(const QString &host)
+{
+    const QString h = host.toLower();
+    if (h == QLatin1String("localhost") || h.endsWith(QLatin1String(".local")) || h.endsWith(QLatin1String(".lan"))
+            || h.endsWith(QLatin1String(".home.arpa")) || h.endsWith(QLatin1String(".internal")))
+        return true;
+    QHostAddress a;
+    if (!a.setAddress(h))
+        return false;
+    return a.isLoopback()
+            || a.isInSubnet(QHostAddress(QStringLiteral("10.0.0.0")), 8)
+            || a.isInSubnet(QHostAddress(QStringLiteral("172.16.0.0")), 12)
+            || a.isInSubnet(QHostAddress(QStringLiteral("192.168.0.0")), 16)
+            || a.isInSubnet(QHostAddress(QStringLiteral("100.64.0.0")), 10)   // Tailscale/Headscale
+            || a.isInSubnet(QHostAddress(QStringLiteral("fc00::")), 7);
+}
+
+QString YuvomiClient::urlProblem(const QString &serverUrl) const
+{
+    QString s = serverUrl.trimmed();
+    if (!s.contains(QStringLiteral("://")))
+        s.prepend(QStringLiteral("https://"));
+    const QUrl url(s);
+    if (!url.isValid() || url.host().isEmpty())
+        return tr("This is not a valid address");
+    if (url.scheme() == QLatin1String("https"))
+        return QString();
+    if (url.scheme() != QLatin1String("http"))
+        return tr("The address must start with https://");
+    if (!isPrivateHost(url.host()))
+        return tr("Over the internet the address must use https://; with http:// your password and token would travel unencrypted");
+    return QString();
 }
 
 QString YuvomiClient::absoluteUrl(const QString &path) const
@@ -142,10 +194,14 @@ QNetworkReply *YuvomiClient::startRequest(const Call &call)
     req.setAttribute(QNetworkRequest::FollowRedirectsAttribute, false);
     if (!call.body.isEmpty())
         req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
-    if (m_authMode == QLatin1String("session")) {
+    // Credentials go to our own server only, never to another address a
+    // record or the API explorer might hand us.
+    const bool ownServer = NetworkSettings::instance()->isServerUrl(req.url());
+    if (ownServer && m_authMode == QLatin1String("session")) {
         if (isStateChanging(call.method) && !m_csrf.isEmpty())
             req.setRawHeader("X-CSRF-Token", m_csrf);
-    } else if (!m_bearer.isEmpty() && !call.path.startsWith(QLatin1String("/api/v1/auth/devices/pair/redeem"))) {
+    } else if (ownServer && !m_bearer.isEmpty()
+               && !call.path.startsWith(QLatin1String("/api/v1/auth/devices/pair/redeem"))) {
         req.setRawHeader("Authorization", "Bearer " + m_bearer);
     }
     if (!call.idempotencyKey.isEmpty())

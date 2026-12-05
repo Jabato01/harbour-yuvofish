@@ -8,7 +8,7 @@
 #include <QUrl>
 
 /*
- * One process-wide cookie store, written to disk, shared by every
+ * One process-wide cookie store, kept in Sailfish Secrets, shared by every
  * QNetworkAccessManager of the app (the client's own one and the ones QML
  * creates for images on other threads). A QNetworkCookieJar is not
  * thread-safe and belongs to one manager, so every manager gets its own
@@ -27,6 +27,7 @@ private:
     CookieStore();
     void load();
     void save();
+    QByteArray serialize();
 
     class Jar : public QNetworkCookieJar
     {
@@ -37,7 +38,7 @@ private:
 
     QMutex m_mutex;
     Jar m_jar;
-    QString m_file;
+    QString m_legacyFile;
 };
 
 class SharedCookieJar : public QNetworkCookieJar

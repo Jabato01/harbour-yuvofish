@@ -132,6 +132,10 @@ Page {
             }
 
             SectionHeader { text: qsTr("Access") }
+            DetailItem {
+                label: qsTr("Stored sign-in")
+                value: client.secureStorage ? qsTr("Encrypted (Sailfish Secrets)") : qsTr("Memory only, until the app closes")
+            }
             BackgroundItem {
                 Label {
                     anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }

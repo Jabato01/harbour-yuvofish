@@ -1,7 +1,11 @@
 #include "networkfactory.h"
 #include "cookiestore.h"
 
+#include <QCryptographicHash>
 #include <QMutexLocker>
+#include <QSettings>
+#include <QSslCertificate>
+#include <QSslConfiguration>
 #include <QNetworkReply>
 #include <QNetworkRequest>
 
@@ -75,8 +79,25 @@ void YuvomiNetworkManager::onSslErrors(QNetworkReply *reply, const QList<QSslErr
 {
     NetworkSettings *s = NetworkSettings::instance();
     // Only for our own server, and only when the user explicitly allowed it.
-    if (s->ignoreSslErrors() && s->isServerUrl(reply->url()))
-        reply->ignoreSslErrors(errors);
+    if (!s->ignoreSslErrors() || !s->isServerUrl(reply->url()))
+        return;
+    // Trust on first use: the first certificate seen is pinned, and later
+    // only that same certificate is accepted. A different one (a stranger
+    // on the network in between) fails like any bad certificate.
+    const QSslCertificate cert = reply->sslConfiguration().peerCertificate();
+    if (cert.isNull())
+        return;
+    const QByteArray fingerprint = cert.digest(QCryptographicHash::Sha256).toHex();
+    QSettings settings(QStringLiteral("harbour-yuvofish"), QStringLiteral("harbour-yuvofish"));
+    const QByteArray pinned = settings.value(QStringLiteral("server/pinnedCertificate")).toByteArray();
+    if (pinned.isEmpty()) {
+        settings.setValue(QStringLiteral("server/pinnedCertificate"), fingerprint);
+        settings.sync();
+    } else if (pinned != fingerprint) {
+        qWarning("The server certificate differs from the pinned one; refusing the connection");
+        return;
+    }
+    reply->ignoreSslErrors(errors);
 }
 
 QNetworkAccessManager *YuvomiNetworkFactory::create(QObject *parent)

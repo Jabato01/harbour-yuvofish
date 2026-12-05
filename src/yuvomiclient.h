@@ -25,6 +25,8 @@ class YuvomiClient : public QObject
     Q_PROPERTY(bool hasBearer READ hasBearer NOTIFY configChanged)
     Q_PROPERTY(int pending READ pending NOTIFY pendingChanged)
     Q_PROPERTY(QString appVersion READ appVersion CONSTANT)
+    /* False when Sailfish Secrets cannot be used: the sign-in is then kept in memory only. */
+    Q_PROPERTY(bool secureStorage READ secureStorage CONSTANT)
 
 public:
     explicit YuvomiClient(QObject *parent = 0);
@@ -35,6 +37,11 @@ public:
     bool hasBearer() const { return !m_bearer.isEmpty(); }
     int pending() const { return m_pending; }
     QString appVersion() const;
+    bool secureStorage() const;
+
+    /* Why this server address is refused, or an empty string. Plain http is
+       allowed only for addresses on the local network. */
+    Q_INVOKABLE QString urlProblem(const QString &serverUrl) const;
 
     /* Sets the server and the TLS policy; clears credentials if the server changes. */
     Q_INVOKABLE void configure(const QString &serverUrl, bool ignoreSslErrors);

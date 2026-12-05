@@ -16,7 +16,9 @@ class FakeClient : public QObject
     Q_PROPERTY(bool ignoreSslErrors READ no CONSTANT)
     Q_PROPERTY(bool hasBearer READ no CONSTANT)
     Q_PROPERTY(int pending READ zero CONSTANT)
+    Q_PROPERTY(bool secureStorage READ no CONSTANT)
 public:
+    Q_INVOKABLE QString urlProblem(const QString &) const { return QString(); }
     QString empty() const { return QString(); }
     bool no() const { return false; }
     int zero() const { return 0; }

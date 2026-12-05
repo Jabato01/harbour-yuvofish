@@ -643,5 +643,13 @@
 "Pantry cupboard": "Alacena",
 "Fridge": "Nevera",
 "Freezer": "Congelador",
-"Cellar": "Sótano"
+"Cellar": "Sótano",
+"Only for a server on your own network. The first certificate seen is remembered and any other one is refused.": "Solo para un servidor de tu propia red. Se recuerda el primer certificado y se rechaza cualquier otro.",
+"The encrypted Sailfish Secrets store is not available, so you will have to sign in again each time the app starts.": "El almacén cifrado Sailfish Secrets no está disponible, así que tendrás que iniciar sesión cada vez que abras la app.",
+"Stored sign-in": "Sesión guardada",
+"Encrypted (Sailfish Secrets)": "Cifrada (Sailfish Secrets)",
+"Memory only, until the app closes": "Solo en memoria, hasta cerrar la app",
+"This is not a valid address": "No es una dirección válida",
+"The address must start with https://": "La dirección debe empezar por https://",
+"Over the internet the address must use https://; with http:// your password and token would travel unencrypted": "Por internet la dirección debe usar https://; con http:// tu contraseña y tu token viajarían sin cifrar"
 }

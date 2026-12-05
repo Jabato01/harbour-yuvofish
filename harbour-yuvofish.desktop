@@ -10,6 +10,6 @@ Comment[es]=Cliente no oficial del planificador familiar Yuvomi
 Categories=Office;Calendar;
 
 [X-Sailjail]
-Permissions=Internet;Downloads;Pictures;Documents
+Permissions=Internet;Downloads;Pictures;Documents;Secrets
 OrganizationName=harbour-yuvofish
 ApplicationName=harbour-yuvofish

@@ -10,6 +10,9 @@ ApplicationWindow {
     initialPage: Component { StartupPage { } }
     cover: Qt.resolvedUrl("cover/CoverPage.qml")
     allowedOrientations: defaultAllowedOrientations
+    // Text from the server (notes, titles, comments) is shown as plain text:
+    // no HTML, so no remote images or links smuggled into a label.
+    _defaultLabelFormat: Text.PlainText
     _defaultPageOrientations: defaultAllowedOrientations
 
     function showError(message) { banner.show(message, true) }

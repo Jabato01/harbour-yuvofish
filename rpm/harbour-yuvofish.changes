@@ -1,3 +1,12 @@
+* Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-2
+- Keep the token, device credential and cookies in Sailfish Secrets instead of
+  plain files; migrate and delete the old files.
+- Send credentials only to the configured server.
+- Require https outside the local network; pin self-signed certificates.
+- Show server text as plain text; open only web and mail links.
+- Translate Yuvomi's German seed categories and pantry locations.
+- Rename to YuvoFish (harbour-yuvofish).
+
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-1
 - First release: sign-in by password (with two-factor), pairing code or API token.
 - Calendar with month view, recurring events and local calendars.

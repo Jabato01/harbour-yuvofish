@@ -55,9 +55,9 @@ Page {
                 }
             }
             MenuItem {
-                visible: !!page.cfg.openUrlField && !!page.record[page.cfg.openUrlField]
+                visible: !!page.cfg.openUrlField && !!Util.safeExternalUrl(page.record[page.cfg.openUrlField])
                 text: qsTr("Open in browser")
-                onClicked: Qt.openUrlExternally(page.record[page.cfg.openUrlField])
+                onClicked: Qt.openUrlExternally(Util.safeExternalUrl(page.record[page.cfg.openUrlField]))
             }
             MenuItem {
                 visible: !!page.cfg.update

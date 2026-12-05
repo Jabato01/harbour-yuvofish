@@ -73,6 +73,13 @@ function formatEventStart(ev) {
     return formatDateTime(ev.start_datetime)
 }
 
+// Only web and mail links leave the app; anything else a record might
+// contain (file:, javascript:, intents) is refused.
+function safeExternalUrl(u) {
+    var s = String(u || "").trim()
+    return /^(https?:\/\/|mailto:)/i.test(s) ? s : ""
+}
+
 function formatTime(s) {
     var d = parse(s)
     if (!d || !hasTime(s)) return ""

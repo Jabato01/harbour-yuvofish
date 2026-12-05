@@ -71,9 +71,9 @@ Page {
                 }
             }
             MenuItem {
-                visible: page.recipe && !!page.recipe.recipe_url
+                visible: page.recipe && !!Util.safeExternalUrl(page.recipe.recipe_url)
                 text: qsTr("Open source page")
-                onClicked: Qt.openUrlExternally(page.recipe.recipe_url)
+                onClicked: Qt.openUrlExternally(Util.safeExternalUrl(page.recipe.recipe_url))
             }
             MenuItem {
                 text: qsTr("Plan as a meal")

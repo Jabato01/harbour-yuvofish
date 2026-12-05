@@ -40,9 +40,29 @@ Modules switched off in the household's preferences are hidden.
 For a server on your own network with a self-signed certificate, switch on
 "Accept self-signed certificate". SSL errors are then ignored **only** for that server.
 
-**Security note:** the session cookie, device credential or API token are stored
-unencrypted in the app's own folders (`~/.local/share/harbour-yuvofish/` for the
-cookie, `~/.config/harbour-yuvofish/` for a device credential or token). Sign out (or revoke the device in the web app) if you lose the phone.
+## Security
+
+- **Credentials are kept in Sailfish Secrets**: the API token, device credential
+  and session cookies go to an encrypted collection that only YuvoFish can open
+  and that is unlocked by the device lock (Sailjail permission `Secrets`). The
+  settings file holds only the server address and the sign-in mode. Versions
+  before 0.1.0-2 kept them in plain files; they are moved and deleted on the
+  first start. If Secrets cannot be used, nothing is written and you sign in
+  again at each start (the profile page says which applies).
+- **Credentials go only to your server**: the token, cookies and CSRF token are
+  attached only to requests for the configured scheme, host and port.
+- **https is required** over the internet; plain `http://` is accepted only for
+  local-network addresses (192.168.x, 10.x, 172.16–31.x, 100.64/10, `.local`,
+  `.lan`, `.home.arpa`).
+- **Self-signed certificates** are accepted only when you switch it on, only for
+  your server, and only the first certificate seen (trust on first use): a
+  different certificate later is refused.
+- Server text is shown as plain text (no HTML), and only `http(s)://` and
+  `mailto:` links from records are opened.
+- Downloads (attachments, database backups) go to `~/Downloads`, where other
+  apps can read them; delete backups you no longer need.
+
+Sign out, or revoke the device or token in the web app, if you lose the phone.
 
 ## Building
 
@@ -149,5 +169,8 @@ operación que no tenga pantalla propia.
 **Publicar:** compila para todas las arquitecturas y publica en GitHub Releases, Sailfish:Chum y OpenRepos (pasos de arriba).
 **Traducir:** añade las cadenas a `tools/i18n_es.json` y ejecuta `python3 tools/i18n.py build es`.
 
-Las credenciales se guardan sin cifrar en las carpetas propias de la app
-(`~/.local/share/harbour-yuvofish/` y `~/.config/harbour-yuvofish/`). Cierra sesión o revoca el dispositivo desde la web si pierdes el teléfono.
+Las credenciales (token, credencial de dispositivo y cookies de sesión) se guardan
+cifradas en Sailfish Secrets, en una colección que solo YuvoFish puede abrir y que se
+desbloquea con el bloqueo del teléfono. Solo se envían a tu servidor, se exige https
+fuera de la red local y los certificados autofirmados se fijan la primera vez. Cierra
+sesión o revoca el token desde la web si pierdes el teléfono.
