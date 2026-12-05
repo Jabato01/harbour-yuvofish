@@ -656,5 +656,7 @@
 "Signed out and the token revoked": "Sesión cerrada y token revocado",
 "Copied without secrets; the clipboard is cleared in a minute": "Copiado sin secretos; el portapapeles se vacía en un minuto",
 "Sending DELETE": "Enviando DELETE",
-"Only the configured server can be reached": "Solo se puede acceder al servidor configurado"
+"Only the configured server can be reached": "Solo se puede acceder al servidor configurado",
+"Check: %1": "Revisa: %1",
+"Some fields are missing or not valid.": "Faltan campos o alguno no es válido."
 }

@@ -50,6 +50,14 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Some fields are missing or not valid.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Check: %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>The device could not sign in</source>
         <translation type="unfinished"></translation>
     </message>

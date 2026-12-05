@@ -7,6 +7,8 @@
 // Field types: text, multiline, number, integer, money (sent as is), cents
 // (shown in units, sent as cents), date, time, datetime, bool, flag (0/1),
 // color, enum (options), member, members, url, email, phone, password, json.
+// Field options: required, defaultToday, defaultNow, defaultHoursAhead (n),
+// utc (a datetime sent as "YYYY-MM-DDTHH:MM:SSZ" and shown in local time).
 
 function opt(values) {
     var r = []
@@ -915,9 +917,9 @@ var collections = {
         subtitleFields: ["state", "note", "expires_at"],
         listActions: [
             { label: "Set my status", method: "PUT", path: "/api/v1/availability",
-              fields: [ { key: "state", label: "Status", type: "enum", options: opt(["available", "busy", "do_not_disturb", "away"]) },
+              fields: [ { key: "state", label: "Status", type: "enum", required: true, options: opt(["available", "busy", "do_not_disturb", "away"]) },
                         { key: "note", label: "Note", type: "text" },
-                        { key: "expires_at", label: "Until", type: "datetime" } ] },
+                        { key: "expires_at", label: "Until", type: "datetime", required: true, utc: true, defaultHoursAhead: 1 } ] },
             { label: "Clear my status", method: "DELETE", path: "/api/v1/availability" }
         ]
     },

@@ -50,6 +50,14 @@
         <translation>Error de red</translation>
     </message>
     <message>
+        <source>Some fields are missing or not valid.</source>
+        <translation>Faltan campos o alguno no es válido.</translation>
+    </message>
+    <message>
+        <source>Check: %1</source>
+        <translation>Revisa: %1</translation>
+    </message>
+    <message>
         <source>The device could not sign in</source>
         <translation>El dispositivo no pudo iniciar sesión</translation>
     </message>

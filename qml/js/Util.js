@@ -17,6 +17,21 @@ function isoTime(d) {
 
 function isoDateTime(d) { return isoDate(d) + "T" + isoTime(d) }
 
+// Local "YYYY-MM-DDTHH:MM" as the UTC stamp some routes require
+// ("YYYY-MM-DDTHH:MM:SSZ", no milliseconds).
+function utcStamp(local) {
+    var d = parse(local)
+    return d ? d.toISOString().replace(/\.\d{3}Z$/, "Z") : ""
+}
+
+// The next full hour plus n-1 hours: now 10:20, n 1 gives 11:00.
+function hoursAhead(n) {
+    var d = new Date()
+    d.setMinutes(0, 0, 0)
+    d.setHours(d.getHours() + n)
+    return d
+}
+
 // Parses "YYYY-MM-DD", "YYYY-MM-DDTHH:MM[:SS]" or a full ISO stamp into a
 // local Date. Text without offset is wall-clock time and stays as it is.
 function parse(s) {

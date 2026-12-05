@@ -12,6 +12,9 @@ Item {
     property var initial: null
     property var fieldValue: initial
     property string extraName: ""   // file name, for "file" fields
+    // What the date and time pickers start from, set once: the initial value,
+    // or a default, in local time.
+    property var shown: initial
     readonly property string fieldLabel: qsTranslate("Modules", field.label || field.key)
     width: parent ? parent.width : Screen.width
     height: loader.item ? loader.item.height : 0
@@ -20,7 +23,15 @@ Item {
         var v = initial
         if ((v === null || v === undefined || v === "") && field.defaultToday) v = Util.isoDate(new Date())
         if ((v === null || v === undefined || v === "") && field.defaultNow) v = Util.isoDateTime(new Date())
-        fieldValue = v
+        if ((v === null || v === undefined || v === "") && field.defaultHoursAhead) v = Util.isoDateTime(Util.hoursAhead(field.defaultHoursAhead))
+        if (field.utc && v) {
+            // A UTC stamp from the server is shown in local time and sent back as UTC.
+            shown = Util.isoDateTime(Util.parse(v))
+            fieldValue = Util.utcStamp(shown)
+        } else {
+            shown = v
+            fieldValue = v
+        }
         loader.sourceComponent = pick(field.type)
     }
 
@@ -99,7 +110,7 @@ Item {
         DateField {
             width: root.width
             label: root.fieldLabel
-            dateValue: root.initial ? String(root.initial).substring(0, 10) : ""
+            dateValue: root.shown ? String(root.shown).substring(0, 10) : ""
             onDateValueChanged: root.fieldValue = dateValue
         }
     }
@@ -108,7 +119,7 @@ Item {
         TimeField {
             width: root.width
             label: root.fieldLabel
-            timeValue: root.initial ? String(root.initial).substring(0, 5) : ""
+            timeValue: root.shown ? String(root.shown).substring(0, 5) : ""
             onTimeValueChanged: root.fieldValue = timeValue
         }
     }
@@ -120,17 +131,18 @@ Item {
             DateField {
                 id: d
                 label: root.fieldLabel
-                dateValue: root.initial ? String(root.initial).substring(0, 10) : ""
+                dateValue: root.shown ? String(root.shown).substring(0, 10) : ""
                 onDateValueChanged: dtColumn.rebuild()
             }
             TimeField {
                 id: tm
                 label: qsTr("Time")
-                timeValue: Util.hasTime(root.initial) ? String(root.initial).substring(11, 16) : ""
+                timeValue: Util.hasTime(root.shown) ? String(root.shown).substring(11, 16) : ""
                 onTimeValueChanged: dtColumn.rebuild()
             }
             function rebuild() {
-                root.fieldValue = d.dateValue ? d.dateValue + (tm.timeValue ? "T" + tm.timeValue : "T00:00") : ""
+                var local = d.dateValue ? d.dateValue + (tm.timeValue ? "T" + tm.timeValue : "T00:00") : ""
+                root.fieldValue = root.field.utc ? Util.utcStamp(local) : local
             }
         }
     }

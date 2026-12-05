@@ -51,13 +51,29 @@ QtObject {
                 if (onOk) onOk(data, status)
             } else {
                 var msg = error || qsTr("Network error")
-                if (data && data.reason === "validation" && data.details)
+                if (data && data.reason === "validation")
+                    msg = qsTr("Some fields are missing or not valid.")
+                var bad = api.refusedFields(data)
+                if (bad) msg += "\n" + qsTr("Check: %1").arg(bad)
+                else if (data && data.reason === "validation" && data.details)
                     msg += "\n" + JSON.stringify(data.details)
                 api.lastError = msg
                 if (onErr) onErr(msg, status, data)
                 else api.errorOccurred(msg)
             }
         })
+    }
+
+    // The fields a refused request names ({ fields: [{ rule, path }] }, path
+    // like "body/expires_at"), as "expires_at, state"; "" when none.
+    function refusedFields(data) {
+        if (!data || !data.fields || !data.fields.length) return ""
+        var names = []
+        for (var i = 0; i < data.fields.length; i++) {
+            var p = String(data.fields[i].path || "").replace(/^(body|query|params)\/?/, "").replace(/\//g, ".")
+            if (p && names.indexOf(p) < 0) names.push(p)
+        }
+        return names.join(", ")
     }
 
     function get(path, query, onOk, onErr) { call("GET", path + Util.queryString(query), null, onOk, onErr) }

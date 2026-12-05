@@ -10,6 +10,8 @@
 - Signing out with an API token revokes it on the server when allowed.
 - Show events that run from midnight to midnight as all-day.
 - Rename to YuvoFish (harbour-yuvofish).
+- Availability: "Until" is required and sent in UTC as the server expects;
+  refused requests name the fields to check.
 
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-1
 - First release: sign-in by password (with two-factor), pairing code or API token.
