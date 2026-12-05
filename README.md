@@ -1,5 +1,7 @@
 # YuvoFish
 
+**English** · [Español](README.es.md)
+
 YuvoFish is a native Sailfish OS client for [Yuvomi](https://github.com/ulsklyc/yuvomi),
 the self-hosted family planner.
 
@@ -58,6 +60,9 @@ For a server on your own network with a self-signed certificate, switch on
 - **Self-signed certificates** are accepted only when you switch it on, only for
   your server, and only the first certificate seen (trust on first use): a
   different certificate later is refused.
+- If a certificate that is not your server's comes back (for example from a
+  network that blocks or intercepts the connection), the app refuses it and
+  says so plainly; try another network or a VPN.
 - Server text is shown as plain text (no HTML), and only `http(s)://` and
   `mailto:` links from records are opened (in the browser, after you tap them).
 - The API explorer copies answers without tokens, passwords or codes, clears
@@ -71,12 +76,26 @@ For a server on your own network with a self-signed certificate, switch on
 
 Sign out, or revoke the device or token in the web app, if you lose the phone.
 
+## Installing
+
+Download the RPM for your device from the
+[latest release](https://github.com/Jabato01/harbour-yuvofish/releases/latest)
+(`aarch64` for most current phones, `armv7hl` for older 32-bit ones, `i486` for
+the emulator) and install it with the Sailfish file manager, or:
+
+```bash
+pkcon install-local harbour-yuvofish-0.1.0-4.aarch64.rpm
+```
+
+Check the download against `SHA256SUMS`. Inclusion in
+[Sailfish:Chum](https://github.com/sailfishos-chum/main) has been requested.
+
 ## Building
 
 You need the [Sailfish SDK](https://docs.sailfishos.org/Tools/Sailfish_SDK/) (sfdk).
 
 ```bash
-sfdk config target=SailfishOS-4.6.0.13-aarch64
+sfdk config target=SailfishOS-5.1.0.11-aarch64
 ```
 
 ```bash
@@ -99,7 +118,7 @@ qml/pages/            One page per screen; CollectionPage/ItemPage/FormDialog ar
 qml/js/Modules.js     Configuration of the generic modules (endpoints, fields, actions)
 qml/js/Catalog.js     All API operations, for the API explorer (generated)
 translations/         Qt Linguist files
-tools/                Helper scripts (Python 3, no dependencies)
+tools/                Helper scripts (Python 3 without dependencies, and node)
 rpm/                  Spec and changelog
 ```
 
@@ -132,6 +151,28 @@ certificate later is refused. Build it in the SDK target like qmlcheck, start
 and run `phase2`.
 
 ```bash
+node tools/apicheck.js openapi.json
+```
+Builds the body every form and dedicated page would send (from
+`qml/js/Modules.js`) and checks it against the server's OpenAPI document:
+unknown fields, missing required fields, wrong types and values outside an
+enum. Get `openapi.json` from your server's `/api/v1/openapi.json` (it needs a
+signed-in session or an API token); `--all` also lists the forms without problems.
+
+**Developer self-test**: with the app closed, add `dev\selftest=true` under
+`[app]` in `~/.config/harbour-yuvofish/harbour-yuvofish.conf` and start the
+app. Instead of the main page it opens a test page that, for every section,
+creates one record named "YuvoFish test …", edits it and deletes it again,
+with the same bodies the app's forms send; what the server will not delete
+(history) is archived, and leftovers of earlier runs are cleaned up at the
+end. Sections that reach other people or outside services are skipped. The
+results appear on the page, in the log (`journalctl | grep SELFTEST`) and in
+`dev\selftest_failures` in the same file; the setting switches itself off, so
+the test runs once. When it is done, pull down and tap "Open the app".
+**It writes to the server you are signed in to**: use it
+on a test server or when you are fine with that.
+
+```bash
 python3 tools/i18n.py extract es
 ```
 Lists strings without a Spanish translation; add them to `tools/i18n_es.json`, then:
@@ -157,8 +198,8 @@ Redraws the PNG icons.
 ## Publishing
 
 1. The repository is <https://github.com/Jabato01/harbour-yuvofish>; the spec points there.
-2. Update `Version` in the spec and add an entry to `rpm/harbour-yuvofish.changes`.
-3. Tag the release (`git tag v0.1.0`), build the RPMs for all architectures and attach
+2. Update `Version` or `Release` in the spec and add an entry to `rpm/harbour-yuvofish.changes`.
+3. Tag the release (`git tag v0.1.0-4`), build the RPMs for all architectures and attach
    them to a GitHub release.
 4. **Sailfish:Chum**: submit the package to the
    [Chum community repository](https://github.com/sailfishos-chum/main); the spec already
@@ -173,24 +214,3 @@ Redraws the PNG icons.
 MIT, see [LICENSE](LICENSE). Yuvomi itself is MIT-licensed by its authors;
 YuvoFish is an independent project; the Yuvomi name is used only to say which server it works with.
 
----
-
-## En español
-
-**YuvoFish** es un cliente **no oficial** de Yuvomi para Sailfish OS. Necesitas tu propio servidor Yuvomi.
-Permite usar todo lo que ofrece el servidor: calendarios familiares con eventos recurrentes,
-tareas, listas de la compra, menús y recetas, notas, contactos, cumpleaños, presupuesto,
-despensa, inventario, salud, turnos y más, además de la administración de usuarios,
-permisos, copias de seguridad y 2FA. Un explorador de la API da acceso a cualquier
-operación que no tenga pantalla propia.
-
-**Compilar:** `sfdk build` con el Sailfish SDK.
-**Publicar:** compila para todas las arquitecturas y publica en GitHub Releases, Sailfish:Chum y OpenRepos (pasos de arriba).
-**Traducir:** añade las cadenas a `tools/i18n_es.json` y ejecuta `python3 tools/i18n.py build es`.
-
-Las credenciales (token, credencial de dispositivo y cookies de sesión) se guardan
-cifradas en Sailfish Secrets, en una colección que solo YuvoFish puede abrir y que se
-desbloquea con el bloqueo del teléfono. La app solo se conecta a tu servidor (se bloquean
-peticiones e imágenes de cualquier otra dirección), se exige https
-fuera de la red local y los certificados autofirmados se fijan la primera vez. Cierra
-sesión o revoca el token desde la web si pierdes el teléfono.
