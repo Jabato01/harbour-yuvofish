@@ -1,7 +1,7 @@
 Name:       harbour-yuvofish
 Summary:    YuvoFish, an unofficial Yuvomi family planner client
 Version:    0.1.0
-Release:    3
+Release:    4
 License:    MIT
 URL:        https://github.com/Jabato01/harbour-yuvofish
 Source0:    %{name}-%{version}.tar.bz2

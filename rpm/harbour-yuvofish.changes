@@ -1,5 +1,4 @@
-* Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-3
-- SailfishOS:Chum metadata: package icon, bug tracker, AI-use rating.
+* Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-4
 - Fix 25 forms the server refused: health (measurement keys, visibility),
   split expenses (amounts as text, title, frequency), documents, inventory,
   pantry, loans, budget, birthdays, service log, maintenance log, pocket
@@ -14,6 +13,9 @@
   document keeps the fields the server requires.
 - Startup shows which server it is connecting to; a certificate that is not
   your server's (a blocking network) gets a clear message.
+
+* Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-3
+- SailfishOS:Chum metadata: package icon, bug tracker, AI-use rating.
 
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-2
 - Keep the token, device credential and cookies in Sailfish Secrets instead of
