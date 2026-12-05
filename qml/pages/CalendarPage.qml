@@ -35,7 +35,7 @@ Page {
                 }
             }
             for (var k in map) map[k].sort(function (a, b) {
-                var aa = Util.truthy(a.all_day) ? 0 : 1, bb = Util.truthy(b.all_day) ? 0 : 1
+                var aa = Util.showsAsAllDay(a) ? 0 : 1, bb = Util.showsAsAllDay(b) ? 0 : 1
                 if (aa !== bb) return aa - bb
                 return String(a.start_datetime).localeCompare(String(b.start_datetime))
             })
@@ -161,7 +161,7 @@ Page {
                     color: Theme.secondaryColor
                     truncationMode: TruncationMode.Fade
                     text: {
-                        var t = Util.truthy(li.ev.all_day) ? qsTr("All day")
+                        var t = Util.showsAsAllDay(li.ev) ? qsTr("All day")
                               : Util.formatTime(li.ev.start_datetime) + (li.ev.end_datetime ? " – " + Util.formatTime(li.ev.end_datetime) : "")
                         var who = []
                         var a = li.ev.assigned_users || []

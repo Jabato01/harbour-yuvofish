@@ -65,11 +65,31 @@ function formatDateTime(s) {
     return Qt.formatDateTime(d, Qt.DefaultLocaleShortDate)
 }
 
-// When an event starts, as shown in lists: just the date for an all-day event
-// (the server may still send it as "YYYY-MM-DDT00:00").
+// Whether an event covers whole days, for display only: marked all-day, or
+// running from midnight to the end of a day, as calendars synced from Google
+// often store it ("00:00" to "23:55"/"23:59", or to "00:00" of a later day).
+function showsAsAllDay(ev) {
+    if (!ev) return false
+    if (truthy(ev.all_day)) return true
+    var s = String(ev.start_datetime || ""), e = String(ev.end_datetime || "")
+    if (!hasTime(s) || s.substring(11, 16) !== "00:00" || !hasTime(e)) return false
+    var endTime = e.substring(11, 16)
+    if (endTime >= "23:55") return e.substring(0, 10) >= s.substring(0, 10)
+    return endTime === "00:00" && e.substring(0, 10) > s.substring(0, 10)
+}
+
+// The last day an all-day event covers ("YYYY-MM-DD").
+function allDayLastDay(ev) {
+    var e = String(ev.end_datetime || ev.start_datetime || "")
+    if (hasTime(e) && e.substring(11, 16) === "00:00" && e.substring(0, 10) > String(ev.start_datetime).substring(0, 10))
+        return isoDate(addDays(parse(e.substring(0, 10)), -1))
+    return e.substring(0, 10)
+}
+
+// When an event starts, as shown in lists: just the date for an all-day event.
 function formatEventStart(ev) {
     if (!ev) return ""
-    if (truthy(ev.all_day)) return formatDate(ev.start_datetime)
+    if (showsAsAllDay(ev)) return formatDate(ev.start_datetime)
     return formatDateTime(ev.start_datetime)
 }
 

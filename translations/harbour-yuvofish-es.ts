@@ -469,6 +469,10 @@
         <translation>Cuándo</translation>
     </message>
     <message>
+        <source>All day</source>
+        <translation>Todo el día</translation>
+    </message>
+    <message>
         <source>Where</source>
         <translation>Dónde</translation>
     </message>

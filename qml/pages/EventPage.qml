@@ -86,11 +86,16 @@ Page {
 
             DetailItem {
                 label: qsTr("When")
-                value: Util.truthy(page.event.all_day)
-                       ? Util.formatDate(page.event.start_datetime, Qt.DefaultLocaleLongDate)
-                         + (page.event.end_datetime && page.event.end_datetime.substring(0, 10) !== String(page.event.start_datetime).substring(0, 10)
-                            ? " – " + Util.formatDate(page.event.end_datetime, Qt.DefaultLocaleLongDate) : "")
-                       : Util.formatDateTime(page.event.start_datetime) + (page.event.end_datetime ? " – " + Util.formatDateTime(page.event.end_datetime) : "")
+                value: {
+                    var ev = page.event
+                    if (Util.showsAsAllDay(ev)) {
+                        var first = String(ev.start_datetime).substring(0, 10), last = Util.allDayLastDay(ev)
+                        return Util.formatDate(first, Qt.DefaultLocaleLongDate)
+                                + (last > first ? " – " + Util.formatDate(last, Qt.DefaultLocaleLongDate) : "")
+                                + " · " + qsTr("All day")
+                    }
+                    return Util.formatDateTime(ev.start_datetime) + (ev.end_datetime ? " – " + Util.formatDateTime(ev.end_datetime) : "")
+                }
             }
             DetailItem { label: qsTr("Where"); value: page.event.location || ""; visible: !!page.event.location }
             DetailItem {
