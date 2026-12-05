@@ -3476,6 +3476,14 @@
         <source>Cannot reach Yuvomi</source>
         <translation>No se puede conectar con Yuvomi</translation>
     </message>
+    <message>
+        <source>Connecting to %1</source>
+        <translation>Conectando con %1</translation>
+    </message>
+    <message>
+        <source>This is taking long. The app gives up after 45 seconds.</source>
+        <translation>Está tardando. La app lo deja tras 45 segundos.</translation>
+    </message>
 </context>
 <context>
     <name>TaskEditDialog</name>
@@ -3958,6 +3966,10 @@
     <message>
         <source>The server did not answer in time</source>
         <translation>El servidor no respondió a tiempo</translation>
+    </message>
+    <message>
+        <source>The connection is not secure: the certificate is not your server's. The network may be blocking or intercepting it; try another network.</source>
+        <translation>La conexión no es segura: el certificado no es el de tu servidor. Puede que la red la esté bloqueando o interceptando; prueba con otra red.</translation>
     </message>
     <message>
         <source>HTTP error %1</source>

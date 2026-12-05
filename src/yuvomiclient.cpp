@@ -309,9 +309,14 @@ void YuvomiClient::finish(QNetworkReply *reply, const Call &call)
 
     QString error;
     if (status == 0) {
-        error = reply->error() == QNetworkReply::OperationCanceledError
-                ? tr("The server did not answer in time")
-                : reply->errorString();
+        if (reply->error() == QNetworkReply::OperationCanceledError)
+            error = tr("The server did not answer in time");
+        else if (reply->error() == QNetworkReply::SslHandshakeFailedError)
+            // Typically a network that intercepts the connection (a blocked
+            // address, a captive portal) answers with its own certificate.
+            error = tr("The connection is not secure: the certificate is not your server's. The network may be blocking or intercepting it; try another network.");
+        else
+            error = reply->errorString();
     } else if (status >= 400) {
         const QJsonObject err = QJsonDocument::fromJson(body).object();
         error = err.value(QStringLiteral("error")).toString();

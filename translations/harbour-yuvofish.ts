@@ -3440,6 +3440,14 @@
         <source>Cannot reach Yuvomi</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Connecting to %1</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>This is taking long. The app gives up after 45 seconds.</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>TaskEditDialog</name>
@@ -3918,6 +3926,10 @@
     </message>
     <message>
         <source>The server did not answer in time</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>The connection is not secure: the certificate is not your server's. The network may be blocking or intercepting it; try another network.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

@@ -738,5 +738,8 @@
 "work": "trabajo",
 "couple": "pareja",
 "event": "evento",
-"percentage": "porcentaje"
+"percentage": "porcentaje",
+"The connection is not secure: the certificate is not your server's. The network may be blocking or intercepting it; try another network.": "La conexión no es segura: el certificado no es el de tu servidor. Puede que la red la esté bloqueando o interceptando; prueba con otra red.",
+"Connecting to %1": "Conectando con %1",
+"This is taking long. The app gives up after 45 seconds.": "Está tardando. La app lo deja tras 45 segundos."
 }

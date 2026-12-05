@@ -67,8 +67,25 @@ Page {
         }
     }
     BusyIndicator {
+        id: busy
         anchors.centerIn: parent
         size: BusyIndicatorSize.Large
         running: page.problem === ""
+    }
+    Label {
+        anchors { top: busy.bottom; topMargin: Theme.paddingLarge; left: parent.left; right: parent.right; margins: Theme.horizontalPageMargin }
+        visible: busy.running
+        horizontalAlignment: Text.AlignHCenter
+        wrapMode: Text.Wrap
+        color: Theme.secondaryHighlightColor
+        text: qsTr("Connecting to %1").arg(client.serverUrl)
+              + (slowTimer.slow ? "\n" + qsTr("This is taking long. The app gives up after 45 seconds.") : "")
+    }
+    Timer {
+        id: slowTimer
+        property bool slow: false
+        interval: 8000
+        running: busy.running
+        onTriggered: slow = true
     }
 }
