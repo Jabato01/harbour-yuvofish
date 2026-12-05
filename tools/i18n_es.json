@@ -741,5 +741,19 @@
 "percentage": "porcentaje",
 "The connection is not secure: the certificate is not your server's. The network may be blocking or intercepting it; try another network.": "La conexión no es segura: el certificado no es el de tu servidor. Puede que la red la esté bloqueando o interceptando; prueba con otra red.",
 "Connecting to %1": "Conectando con %1",
-"This is taking long. The app gives up after 45 seconds.": "Está tardando. La app lo deja tras 45 segundos."
+"This is taking long. The app gives up after 45 seconds.": "Está tardando. La app lo deja tras 45 segundos.",
+"Repetition": "Repetición",
+"Who may see it (restricted)": "Quién puede verlo (restringido)",
+"lb": "lb",
+"cm": "cm",
+"in": "in",
+"mmHg": "mmHg",
+"mg/dL": "mg/dL",
+"mmol/L": "mmol/L",
+"%": "%",
+"°C": "°C",
+"°F": "°F",
+"h": "h",
+"Every how many (1 = each time)": "Cada cuántos (1 = cada vez)",
+"Subcategory (empty: the default)": "Subcategoría (vacía: la predeterminada)"
 }

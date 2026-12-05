@@ -71,11 +71,21 @@ QtObject {
             dialog = pageStack.push(Qt.resolvedUrl("../pages/JsonEditDialog.qml"), { title: title, value: record, hint: cfg.update.method + " " + path })
         }
         dialog.accepted.connect(function () {
-            Api.call(cfg.update.method, path, dialog.body, function (d) {
+            Api.call(cfg.update.method, path, updateBody(cfg, record, dialog.body), function (d) {
                 Api.notifyChanged(cfg.list || path)
                 if (onDone) onDone(d)
             })
         })
+    }
+
+    // A PUT replaces the record: fields the form does not show but the
+    // route requires (cfg.keepOnUpdate) are sent back as they are.
+    function updateBody(cfg, record, body) {
+        var b = Util.clone(body) || {}
+        var keep = cfg.keepOnUpdate || []
+        for (var i = 0; i < keep.length; i++)
+            if (b[keep[i]] === undefined && record && record[keep[i]] !== undefined) b[keep[i]] = record[keep[i]]
+        return b
     }
 
     function remove(cfg, record, parentId, host, onDone) {

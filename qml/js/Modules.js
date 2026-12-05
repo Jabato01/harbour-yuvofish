@@ -48,7 +48,7 @@ var collections = {
             { key: "address", label: "Address", type: "multiline" },
             { key: "birthday", label: "Birthday", type: "date" },
             { key: "birthday_year_unknown", label: "Year of birth unknown", type: "bool" },
-            { key: "category", label: "Category", type: "text" },
+            { key: "category", label: "Category", type: "remoteEnum", source: "/api/v1/contacts/categories", valueField: "key", textField: "name" },
             { key: "notes", label: "Notes", type: "multiline" }
         ],
         children: [
@@ -106,11 +106,12 @@ var collections = {
             { key: "amount", label: "Amount (negative for an expense)", type: "number", required: true },
             { key: "date", label: "Date", type: "date", required: true, defaultToday: true },
             { key: "category", label: "Category", type: "remoteEnum", source: "/api/v1/budget/categories", valueField: "key", textField: "name" },
-            { key: "subcategory", label: "Subcategory", type: "text" },
+            { key: "subcategory", label: "Subcategory (empty: the default)", type: "text", example: "" },
             { key: "account_id", label: "Account", type: "remoteEnum", source: "/api/v1/budget/accounts", valueField: "id", textField: "name" },
             { key: "visibility", label: "Visibility", type: "enum", options: VIS_BUDGET },
             { key: "is_recurring", label: "Recurring", type: "bool" },
-            { key: "recurrence_rule", label: "Repetition (RRULE)", type: "text" }
+            { key: "recurrence_interval", label: "Repetition", type: "enum", options: opt(["weekly", "monthly", "yearly"]) },
+            { key: "recurrence_interval_count", label: "Every how many (1 = each time)", type: "number" }
         ],
         itemActions: [
             { label: "Confirm entry", method: "PATCH", path: "/api/v1/budget/{id}/confirm", body: {} },
@@ -139,7 +140,7 @@ var collections = {
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
             { key: "type", label: "Type", type: "enum", options: opt(["checking", "savings", "cash", "credit", "investment", "other"]) },
-            { key: "currency", label: "Currency", type: "text" },
+            { key: "currency", label: "Currency (EUR, USD, ...)", type: "text", example: "EUR" },
             { key: "starting_balance", label: "Starting balance", type: "number" },
             { key: "credit_limit", label: "Credit limit", type: "number" },
             { key: "color", label: "Colour", type: "color" },
@@ -231,7 +232,7 @@ var collections = {
         fields: [
             { key: "name", label: "Name", type: "text", required: true },
             { key: "amount", label: "Amount", type: "number", required: true },
-            { key: "currency", label: "Currency", type: "text" },
+            { key: "currency", label: "Currency (EUR, USD, ...)", type: "text", example: "EUR" },
             { key: "billing_cycle", label: "Billing cycle", type: "enum", options: opt(["weekly", "monthly", "quarterly", "yearly"]) },
             { key: "next_payment_date", label: "Next payment", type: "date" },
             { key: "website_url", label: "Website", type: "url" },
@@ -256,7 +257,7 @@ var collections = {
             { key: "min_quantity", label: "Minimum stock", type: "number" },
             { key: "expires_on", label: "Best before", type: "date" },
             { key: "location_id", label: "Location", type: "remoteEnum", source: "/api/v1/pantry/locations", valueField: "id", textField: "name" },
-            { key: "category", label: "Category", type: "text" },
+            { key: "category", label: "Category", type: "remoteEnum", source: "/api/v1/shopping/categories", valueField: "name", textField: "name" },
             { key: "notes", label: "Notes", type: "multiline" }
         ],
         children: [
@@ -573,7 +574,7 @@ var collections = {
             { key: "value_num", label: "Value (blood pressure: systolic)", type: "number", required: true },
             { key: "value_num2", label: "Diastolic (blood pressure)", type: "number" },
             { key: "value_num3", label: "Pulse (blood pressure)", type: "number" },
-            { key: "unit", label: "Unit", type: "text" },
+            { key: "unit", label: "Unit", type: "enum", options: opt(["kg", "lb", "cm", "in", "mmHg", "mg/dL", "mmol/L", "%", "°C", "°F", "h"]) },
             { key: "measured_at", label: "Measured at", type: "datetime", required: true, defaultNow: true },
             { key: "note", label: "Note", type: "text" },
             { key: "visibility", label: "Visibility", type: "enum", options: VIS_HEALTH }
@@ -801,7 +802,8 @@ var collections = {
             { key: "category", label: "Category", type: "enum", options: opt(["other", "medical", "school", "identity", "insurance", "finance", "home", "vehicle", "legal", "travel", "pets", "warranty", "taxes", "work"]) },
             { key: "folder_id", label: "Folder", type: "remoteEnum", source: "/api/v1/documents/folders", valueField: "id", textField: "name" },
             { key: "expires_at", label: "Expires", type: "date" },
-            { key: "visibility", label: "Visibility", type: "enum", options: VIS_DOCUMENTS }
+            { key: "visibility", label: "Visibility", type: "enum", options: VIS_DOCUMENTS },
+            { key: "allowed_member_ids", label: "Who may see it (restricted)", type: "members" }
         ],
         itemActions: [
             { label: "Archive", method: "PATCH", path: "/api/v1/documents/{id}/archive", body: { archived: true } },
@@ -856,6 +858,7 @@ var collections = {
         remove: "/api/v1/split-expenses/expenses/{id}",
         titleField: "title",
         subtitleFields: ["amount", "currency", "expense_date", "payer_name"],
+        keepOnUpdate: ["split_method", "participants", "splits", "converted_amount", "converted_currency", "exchange_snapshot"],
         fields: [
             { key: "title", label: "What", type: "text", required: true },
             { key: "amount", label: "Amount", type: "decimal", required: true },

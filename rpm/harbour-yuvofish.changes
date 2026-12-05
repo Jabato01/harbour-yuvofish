@@ -7,7 +7,13 @@
   API token expiry, contact category colours; tasks without a category.
 - tools/apicheck.js checks every form against the server's OpenAPI document.
 - Developer self-test (dev/selftest=true in the settings) creates, edits and
-  deletes one record per section.
+  deletes one record per section, then cleans up leftovers of earlier runs.
+- Fixes the self-test found: contact and pantry categories are chosen from
+  the server's lists, measurement units and budget repetition from the
+  accepted values, currencies default to EUR; editing a group expense or a
+  document keeps the fields the server requires.
+- Startup shows which server it is connecting to; a certificate that is not
+  your server's (a blocking network) gets a clear message.
 
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-2
 - Keep the token, device credential and cookies in Sailfish Secrets instead of

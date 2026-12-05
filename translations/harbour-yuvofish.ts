@@ -1133,7 +1133,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Subcategory</source>
+        <source>Subcategory (empty: the default)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1149,7 +1149,11 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Repetition (RRULE)</source>
+        <source>Repetition</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Every how many (1 = each time)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1193,7 +1197,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>Currency</source>
+        <source>Currency (EUR, USD, ...)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1354,6 +1358,10 @@
     </message>
     <message>
         <source>Purchase price</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Currency</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -1901,6 +1909,10 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>Who may see it (restricted)</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>Archive</source>
         <translation type="unfinished"></translation>
     </message>
@@ -1922,10 +1934,6 @@
     </message>
     <message>
         <source>Kind</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>Currency (EUR, USD, ...)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2257,6 +2265,18 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
+        <source>weekly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>yearly</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
         <source>checking</source>
         <translation type="unfinished"></translation>
     </message>
@@ -2313,19 +2333,7 @@
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <source>weekly</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>monthly</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
         <source>quarterly</source>
-        <translation type="unfinished"></translation>
-    </message>
-    <message>
-        <source>yearly</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -2410,6 +2418,46 @@
     </message>
     <message>
         <source>debit</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>lb</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>cm</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>in</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>mmHg</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>mg/dL</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>mmol/L</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>°C</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>°F</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>h</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

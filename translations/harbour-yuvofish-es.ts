@@ -1148,8 +1148,8 @@
         <translation>Fecha</translation>
     </message>
     <message>
-        <source>Subcategory</source>
-        <translation>Subcategoría</translation>
+        <source>Subcategory (empty: the default)</source>
+        <translation>Subcategoría (vacía: la predeterminada)</translation>
     </message>
     <message>
         <source>Account</source>
@@ -1164,8 +1164,12 @@
         <translation>Periódico</translation>
     </message>
     <message>
-        <source>Repetition (RRULE)</source>
-        <translation>Repetición (RRULE)</translation>
+        <source>Repetition</source>
+        <translation>Repetición</translation>
+    </message>
+    <message>
+        <source>Every how many (1 = each time)</source>
+        <translation>Cada cuántos (1 = cada vez)</translation>
     </message>
     <message>
         <source>Confirm entry</source>
@@ -1208,8 +1212,8 @@
         <translation>Tipo</translation>
     </message>
     <message>
-        <source>Currency</source>
-        <translation>Moneda</translation>
+        <source>Currency (EUR, USD, ...)</source>
+        <translation>Moneda (EUR, USD, ...)</translation>
     </message>
     <message>
         <source>Starting balance</source>
@@ -1370,6 +1374,10 @@
     <message>
         <source>Purchase price</source>
         <translation>Precio de compra</translation>
+    </message>
+    <message>
+        <source>Currency</source>
+        <translation>Moneda</translation>
     </message>
     <message>
         <source>Vendor</source>
@@ -1916,6 +1924,10 @@
         <translation>Caduca</translation>
     </message>
     <message>
+        <source>Who may see it (restricted)</source>
+        <translation>Quién puede verlo (restringido)</translation>
+    </message>
+    <message>
         <source>Archive</source>
         <translation>Archivar</translation>
     </message>
@@ -1938,10 +1950,6 @@
     <message>
         <source>Kind</source>
         <translation>Tipo</translation>
-    </message>
-    <message>
-        <source>Currency (EUR, USD, ...)</source>
-        <translation>Moneda (EUR, USD, ...)</translation>
     </message>
     <message>
         <source>Split method</source>
@@ -2272,6 +2280,18 @@
         <translation>hogar</translation>
     </message>
     <message>
+        <source>weekly</source>
+        <translation>semanal</translation>
+    </message>
+    <message>
+        <source>monthly</source>
+        <translation>mensual</translation>
+    </message>
+    <message>
+        <source>yearly</source>
+        <translation>anual</translation>
+    </message>
+    <message>
         <source>checking</source>
         <translation>cuenta corriente</translation>
     </message>
@@ -2328,20 +2348,8 @@
         <translation>fijo y luego variable</translation>
     </message>
     <message>
-        <source>weekly</source>
-        <translation>semanal</translation>
-    </message>
-    <message>
-        <source>monthly</source>
-        <translation>mensual</translation>
-    </message>
-    <message>
         <source>quarterly</source>
         <translation>trimestral</translation>
-    </message>
-    <message>
-        <source>yearly</source>
-        <translation>anual</translation>
     </message>
     <message>
         <source>pcs</source>
@@ -2426,6 +2434,46 @@
     <message>
         <source>debit</source>
         <translation>cargo</translation>
+    </message>
+    <message>
+        <source>lb</source>
+        <translation>lb</translation>
+    </message>
+    <message>
+        <source>cm</source>
+        <translation>cm</translation>
+    </message>
+    <message>
+        <source>in</source>
+        <translation>in</translation>
+    </message>
+    <message>
+        <source>mmHg</source>
+        <translation>mmHg</translation>
+    </message>
+    <message>
+        <source>mg/dL</source>
+        <translation>mg/dL</translation>
+    </message>
+    <message>
+        <source>mmol/L</source>
+        <translation>mmol/L</translation>
+    </message>
+    <message>
+        <source>%</source>
+        <translation>%</translation>
+    </message>
+    <message>
+        <source>°C</source>
+        <translation>°C</translation>
+    </message>
+    <message>
+        <source>°F</source>
+        <translation>°F</translation>
+    </message>
+    <message>
+        <source>h</source>
+        <translation>h</translation>
     </message>
     <message>
         <source>taken</source>

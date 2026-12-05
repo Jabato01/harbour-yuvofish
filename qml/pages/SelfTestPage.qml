@@ -3,6 +3,7 @@ import Sailfish.Silica 1.0
 import harbour.yuvofish 1.0
 import "../js/Util.js" as Util
 import "../js/Modules.js" as Modules
+import "../components"
 
 // Developer self-test, opened once when the settings file has dev/selftest=true:
 // for each section it creates one record named "YuvoFish test ...", edits it
@@ -13,8 +14,10 @@ import "../js/Modules.js" as Modules
 // channels, external sources), are left out.
 Page {
     id: page
+    ActionRunner { id: runner }
     property int passed: 0
     property int failed: 0
+    property var failures: []
     property int skipped: 0
     property bool running: true
     property var steps: []
@@ -46,7 +49,7 @@ Page {
         console.log("SELFTEST " + kind + " " + text)
         lines.append({ kind: kind, text: text })
         if (kind === "PASS") passed++
-        else if (kind === "FAIL") failed++
+        else if (kind === "FAIL") { failed++; failures.push(text.substring(0, 400)) }
         else if (kind === "SKIP") skipped++
         view.positionViewAtEnd()
     }
@@ -161,7 +164,18 @@ Page {
                     var remove = function () {
                         if (!cfg.remove) { log("FAIL", label + ": created, but cannot be deleted"); next(); return }
                         Api.del(Util.fillPath(cfg.remove, p2), null, function () { log("PASS", label + ": delete"); next() },
-                                function (msg, status) { log("FAIL", label + ": delete → " + status + " " + msg); next() })
+                                function (msg, status) {
+                            // 409: a server rule keeps it (history, last one left);
+                            // archive it when the collection can.
+                            if (status !== 409) { log("FAIL", label + ": delete → " + status + " " + msg); next(); return }
+                            var arch = null
+                            var acts = cfg.itemActions || []
+                            for (var a = 0; a < acts.length; a++) if (acts[a].label === "Archive") arch = acts[a]
+                            if (!arch) { log("SKIP", label + ": delete refused by a server rule → " + msg); next(); return }
+                            Api.call(arch.method, Util.fillPath(arch.path, p2), arch.body || {}, function () {
+                                log("PASS", label + ": archived (the server keeps its history) → " + msg); next()
+                            }, function (m2, s2) { log("FAIL", label + ": archive → " + s2 + " " + m2); next() })
+                        })
                     }
                     var children = function () {
                         var kids = []
@@ -175,9 +189,20 @@ Page {
                     }
                     if (cfg.update && cfg.fields) {
                         var ub = buildBody(cfg, label + " (edited)", opts, false)
-                        Api.call(cfg.update.method || "PUT", Util.fillPath(cfg.update.path, p2), ub, function () {
-                            log("PASS", label + ": edit"); children()
-                        }, function (msg, status) { log("FAIL", label + ": edit → " + status + " " + msg); children() })
+                        var sendEdit = function (record) {
+                            // as the app's edit dialog does: keepOnUpdate fields come from the record
+                            ub = runner.updateBody(cfg, record, ub)
+                            Api.call(cfg.update.method || "PUT", Util.fillPath(cfg.update.path, p2), ub, function () {
+                                log("PASS", label + ": edit"); children()
+                            }, function (msg, status) { log("FAIL", label + ": edit → " + status + " " + msg); children() })
+                        }
+                        if (!cfg.keepOnUpdate) sendEdit(null)
+                        else Api.get(Util.fillPath(cfg.list, { parent: parentId }), null, function (d) {
+                            var rows = Util.listOf(d, cfg.listKey)
+                            var rec = null
+                            for (var r = 0; r < rows.length; r++) if (String(rows[r][cfg.idField || "id"]) === String(id)) rec = rows[r]
+                            sendEdit(rec)
+                        }, function () { sendEdit(null) })
                     } else children()
                 }
                 if (id === null) findByName(cfg, parentId, body, afterId)
@@ -300,13 +325,56 @@ Page {
                 s.push(function (next) { page.testCollection(name, null, label, next, true) })
             })(names[i])
         }
+        // Last, look for leftovers of this or earlier runs and clean them up.
+        for (var j = 0; j < names.length; j++) {
+            (function (name) {
+                var cfg = Modules.collections[name]
+                if (!cfg.list || !cfg.remove || cfg.list.indexOf("{") >= 0 || page.skip[name]) return
+                s.push(function (next) { page.sweep(name, next) })
+            })(names[j])
+        }
         return s
+    }
+
+    function isLeftover(row) {
+        if (!row || row.archived || row.is_archived || row.archived_at) return false
+        for (var k in row)
+            if (typeof row[k] === "string" && row[k].indexOf(mark) === 0) return true
+        return false
+    }
+
+    function sweep(name, next) {
+        var cfg = Modules.collections[name]
+        var label = qsTranslate("Modules", cfg.title)
+        Api.get(cfg.list, null, function (d) {
+            var rows = Util.listOf(d, cfg.listKey), left = []
+            for (var i = 0; i < rows.length; i++) if (isLeftover(rows[i])) left.push(rows[i])
+            var one = function () {
+                if (!left.length) { next(); return }
+                var row = left.shift()
+                var p = {}
+                for (var k in row) p[k] = row[k]
+                p.id = row[cfg.idField || "id"]
+                Api.del(Util.fillPath(cfg.remove, p), null, function () { log("PASS", label + ": leftover deleted"); one() },
+                        function (msg, status) {
+                    var arch = null, acts = cfg.itemActions || []
+                    for (var a = 0; a < acts.length; a++) if (acts[a].label === "Archive") arch = acts[a]
+                    if (status !== 409 || !arch) { log("FAIL", label + ": leftover stays → " + status + " " + msg); one(); return }
+                    Api.call(arch.method, Util.fillPath(arch.path, p), arch.body || {}, function () { log("PASS", label + ": leftover archived"); one() },
+                             function (m2, s2) { log("FAIL", label + ": leftover stays → " + s2 + " " + m2); one() })
+                })
+            }
+            one()
+        }, function () { next() })
     }
 
     function run() {
         if (index >= steps.length) {
             running = false
             log("DONE", passed + " passed, " + failed + " failed, " + skipped + " skipped")
+            // the phone's log rotates quickly: keep the failures in the settings too
+            client.setValue("dev/selftest_failures", failures.join(" || ") || "none")
+            log("INFO", "pull down for \"Open the app\"; the next start opens the app as usual")
             return
         }
         var step = steps[index++]
@@ -324,6 +392,12 @@ Page {
     SilicaListView {
         id: view
         anchors.fill: parent
+        PullDownMenu {
+            MenuItem {
+                text: "Open the app"
+                onClicked: pageStack.replace(Qt.resolvedUrl("MainPage.qml"))
+            }
+        }
         header: PageHeader {
             title: "Self-test"
             description: page.running ? "…" : page.passed + " ✓  " + page.failed + " ✗  " + page.skipped + " –"

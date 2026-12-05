@@ -141,6 +141,10 @@ function requestSchema(op) {
     return c && c.schema
 }
 
+// What a stored record carries for fields the forms keep on update.
+const KEPT_SAMPLES = { split_method: "equal", participants: [1], splits: [], converted_amount: null,
+    converted_currency: "EUR", exchange_snapshot: null }
+
 let problems = 0, checked = 0
 function check(label, method, p, fields, base, isNew) {
     const found = findOperation(method, p)
@@ -164,9 +168,10 @@ function check(label, method, p, fields, base, isNew) {
         else if (showAll) console.log("ok       " + label)
         return
     }
-    // An update may send part of the fields: drop "required" there.
+    // A PATCH may send part of the fields: drop "required" there. A PUT
+    // replaces the record and keeps them.
     let s = deref(schema)
-    if (!isNew && s.required) s = Object.assign({}, s, { required: [] })
+    if (!isNew && method === "PATCH" && s.required) s = Object.assign({}, s, { required: [] })
     const errs = validate(body, s, "body")
     if (errs.length) { problems += errs.length; console.log("INVALID  " + label + ": " + method + " " + found.key); errs.forEach(e => console.log("           " + e)) }
     else if (showAll) console.log("ok       " + label)
@@ -180,7 +185,12 @@ for (const key of Object.keys(M.collections)) {
     }
     // A collection without fields creates through the JSON editor.
     if (c.create && c.fields) check(key + " create", "POST", c.create, c.fields, c.createBody, true)
-    if (c.update && c.fields) check(key + " update", c.update.method || "PUT", c.update.path, c.fields, null, c.update.full === true)
+    // keepOnUpdate fields come back from the record as they were.
+    if (c.update && c.fields) {
+        const kept = {}
+        for (const k of c.keepOnUpdate || []) kept[k] = KEPT_SAMPLES[k]
+        check(key + " update", c.update.method || "PUT", c.update.path, c.fields, kept, c.update.full === true)
+    }
     if (c.remove) {
         const f = findOperation("DELETE", c.remove)
         if (!f || !f.op) { problems++; console.log("MISSING  " + key + " remove: DELETE " + c.remove) }
@@ -240,7 +250,7 @@ for (const [label, method, p, body, isNew] of pages) {
     checked++
     let sch = deref(requestSchema(found.op))
     if (!sch) { if (showAll) console.log("ok       page " + label + " (no body schema)"); continue }
-    if (!isNew && sch.required) sch = Object.assign({}, sch, { required: [] })
+    if (!isNew && method === "PATCH" && sch.required) sch = Object.assign({}, sch, { required: [] })
     const errs = validate(body, sch, "body")
     if (errs.length) { problems += errs.length; console.log("INVALID  page " + label + ": " + method + " " + found.key); errs.forEach(e => console.log("           " + e)) }
     else if (showAll) console.log("ok       page " + label)
