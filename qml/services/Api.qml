@@ -1,0 +1,194 @@
+pragma Singleton
+import QtQuick 2.0
+import "../js/Util.js" as Util
+
+// The one place that knows how to talk to Yuvomi. Every page calls
+// Api.get/post/put/patch/del and gets (data) on success or (message,
+// status, data) on failure. It also keeps the signed-in account, the
+// household members and the preferences that many pages need.
+QtObject {
+    id: api
+
+    property bool signedIn: false
+    property var me: null
+    property var permissions: null
+    property var members: []
+    property var preferences: ({})
+    property var version: null
+    property string lastError: ""
+    readonly property bool busy: client.pending > 0
+    readonly property bool isAdmin: !!me && me.role === "admin"
+    readonly property string currency: preferences && preferences.currency ? preferences.currency : ""
+    readonly property var disabledModules: preferences && preferences.disabled_modules ? preferences.disabled_modules : []
+
+    // Emitted after a write so lists elsewhere can refresh themselves.
+    signal dataChanged(string area)
+    signal sessionLost()
+    signal errorOccurred(string message)
+    signal infoMessage(string message)
+
+    function info(message) { infoMessage(message) }
+    function error(message) { errorOccurred(message) }
+
+    property Connections _clientConnections: Connections {
+        target: client
+        onUnauthorized: {
+            if (api.signedIn) {
+                api.signedIn = false
+                api.sessionLost()
+            }
+        }
+    }
+
+    function call(method, path, body, onOk, onErr) {
+        var payload = (body === undefined || body === null) ? "" : JSON.stringify(body)
+        client.request(method, path, payload, function (status, text, error) {
+            var data = null
+            if (text && text.length) {
+                try { data = JSON.parse(text) } catch (e) { data = text }
+            }
+            if (status >= 200 && status < 300) {
+                if (onOk) onOk(data, status)
+            } else {
+                var msg = error || qsTr("Network error")
+                if (data && data.reason === "validation" && data.details)
+                    msg += "\n" + JSON.stringify(data.details)
+                api.lastError = msg
+                if (onErr) onErr(msg, status, data)
+                else api.errorOccurred(msg)
+            }
+        })
+    }
+
+    function get(path, query, onOk, onErr) { call("GET", path + Util.queryString(query), null, onOk, onErr) }
+    function post(path, body, onOk, onErr) { call("POST", path, body === undefined ? {} : body, onOk, onErr) }
+    function put(path, body, onOk, onErr) { call("PUT", path, body === undefined ? {} : body, onOk, onErr) }
+    function patch(path, body, onOk, onErr) { call("PATCH", path, body === undefined ? {} : body, onOk, onErr) }
+    function del(path, body, onOk, onErr) { call("DELETE", path, body, onOk, onErr) }
+
+    // --- Session ------------------------------------------------------
+
+    function loadVersion(onOk, onErr) {
+        get("/api/v1/version", null, function (d) { api.version = d; if (onOk) onOk(d) }, onErr)
+    }
+
+    // Loads the account and the household context; onOk(true) when signed in.
+    function restore(onDone) {
+        if (!client.serverUrl) { onDone(false); return }
+        get("/api/v1/auth/me", null, function (d) {
+            applyMe(d)
+            onDone(true)
+        }, function (msg, status) {
+            onDone(false, status === 0 ? msg : "")
+        })
+    }
+
+    function applyMe(d) {
+        if (!d) return
+        if (d.csrfToken) client.setCsrfToken(d.csrfToken)
+        api.me = d.user || null
+        api.permissions = d.permissions || null
+        api.signedIn = !!api.me
+        loadPreferences()
+        loadMembers()
+    }
+
+    function login(username, password, onOk, onTwoFactor, onErr) {
+        client.setCredential("session", "")
+        post("/api/v1/auth/login", { username: username, password: password }, function (d) {
+            if (d && d.twoFactorRequired) { onTwoFactor(d.recoveryAvailable); return }
+            applyMe(d)
+            onOk()
+        }, onErr)
+    }
+
+    function verifyTwoFactor(code, onOk, onErr) {
+        post("/api/v1/auth/2fa/verify", { code: code }, function (d) {
+            applyMe(d)
+            if (!d || !d.user) restore(function () { onOk() })
+            else onOk()
+        }, onErr)
+    }
+
+    function deviceId() {
+        var id = client.value("deviceId", "")
+        if (!id) {
+            id = "sailfish-" + client.newUuid()
+            client.setValue("deviceId", id)
+        }
+        return id
+    }
+
+    function redeemPairingCode(code, deviceName, onOk, onErr) {
+        client.setCredential("session", "")
+        post("/api/v1/auth/devices/pair/redeem", {
+                 code: code, name: deviceName, platform: "sailfish", device_id: deviceId()
+             }, function (d) {
+            client.setCredential("device", d.credential)
+            restore(function (ok) { if (ok) onOk(); else onErr(qsTr("The device could not sign in")) })
+        }, onErr)
+    }
+
+    function useApiToken(token, onOk, onErr) {
+        client.setCredential("token", token)
+        restore(function (ok, msg) {
+            if (ok) onOk()
+            else { client.setCredential("session", ""); onErr(msg || qsTr("The token was refused")) }
+        })
+    }
+
+    function logout(onDone) {
+        var finish = function () {
+            client.clearCredentials()
+            api.signedIn = false
+            api.me = null
+            api.permissions = null
+            api.members = []
+            if (onDone) onDone()
+        }
+        if (client.authMode === "device")
+            del("/api/v1/auth/devices/current", null, finish, finish)
+        else
+            post("/api/v1/auth/logout", {}, finish, finish)
+    }
+
+    // --- Shared household data ----------------------------------------
+
+    function loadMembers(onOk) {
+        get("/api/v1/family/members", null, function (d) {
+            api.members = Util.listOf(d)
+            if (onOk) onOk(api.members)
+        }, function () {
+            // A restricted account may not read the list; fall back to users.
+            get("/api/v1/auth/users", null, function (u) {
+                api.members = Util.listOf(u)
+                if (onOk) onOk(api.members)
+            }, function () {})
+        })
+    }
+
+    function loadPreferences(onOk) {
+        get("/api/v1/preferences", null, function (d) {
+            api.preferences = Util.unwrap(d) || {}
+            if (onOk) onOk(api.preferences)
+        }, function () {})
+    }
+
+    function memberName(id) {
+        for (var i = 0; i < members.length; i++)
+            if (members[i].id === id) return members[i].display_name || members[i].username
+        return ""
+    }
+
+    function memberColor(id) {
+        for (var i = 0; i < members.length; i++)
+            if (members[i].id === id) return members[i].avatar_color || "#888888"
+        return "#888888"
+    }
+
+    function moduleEnabled(key) {
+        return disabledModules.indexOf(key) < 0
+    }
+
+    function notifyChanged(area) { dataChanged(area) }
+}

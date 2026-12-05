@@ -1,0 +1,14 @@
+*.o
+*.so
+moc_*
+qrc_*
+Makefile
+*.pro.user*
+build*/
+RPMS/
+*.rpm
+.qmake.stash
+harbour-yuvomi
+!harbour-yuvomi.*
+translations/*.qm
+.DS_Store

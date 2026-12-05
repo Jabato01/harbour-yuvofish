@@ -1,0 +1,15 @@
+[Desktop Entry]
+Type=Application
+X-Nemo-Application-Type=silica-qt5
+Icon=harbour-yuvomi
+Exec=harbour-yuvomi
+Name=Yuvomi
+Name[es]=Yuvomi
+Comment=Unofficial client for the self-hosted Yuvomi family planner
+Comment[es]=Cliente no oficial del planificador familiar Yuvomi
+Categories=Office;Calendar;
+
+[X-Sailjail]
+Permissions=Internet;Downloads;Pictures;Documents
+OrganizationName=harbour-yuvomi
+ApplicationName=harbour-yuvomi

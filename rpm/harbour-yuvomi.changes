@@ -1,0 +1,9 @@
+* Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-1
+- First release: sign-in by password (with two-factor), pairing code or API token.
+- Calendar with month view, recurring events and local calendars.
+- Tasks with subtasks, checklists, comments and repetition.
+- Shopping lists, meal plan, recipes with servings scaling, notes.
+- Family and user administration, invitations, permissions, devices, API tokens.
+- Contacts, birthdays, budget, pantry, inventory, documents, housekeeping,
+  waste collection, rewards, health, shift schedule, shared expenses.
+- Built-in explorer for every operation of the Yuvomi API.
