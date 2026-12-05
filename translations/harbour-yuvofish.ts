@@ -57,6 +57,14 @@
         <source>The token was refused</source>
         <translation type="unfinished"></translation>
     </message>
+    <message>
+        <source>Signed out here, but the token could not be revoked: revoke it in the Yuvomi web app (Settings → API tokens).</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Signed out and the token revoked</source>
+        <translation type="unfinished"></translation>
+    </message>
 </context>
 <context>
     <name>ApiExplorerPage</name>

@@ -148,8 +148,35 @@ QtObject {
         }
         if (client.authMode === "device")
             del("/api/v1/auth/devices/current", null, finish, finish)
+        else if (client.authMode === "token")
+            revokeOwnToken(finish)
         else
             post("/api/v1/auth/logout", {}, finish, finish)
+    }
+
+    // An API token stays valid on the server after it is forgotten here, so
+    // signing out revokes it. The server finds a token by its first 12
+    // characters; revoking needs an administrator token, so when that is not
+    // possible the user is told to revoke it in the web app.
+    function revokeOwnToken(onDone) {
+        var prefix = client.bearerPrefix()
+        var notRevoked = function () {
+            api.error(qsTr("Signed out here, but the token could not be revoked: revoke it in the Yuvomi web app (Settings → API tokens)."))
+            onDone()
+        }
+        get("/api/v1/auth/api-tokens", null, function (d) {
+            var tokens = Util.listOf(d)
+            for (var i = 0; i < tokens.length; i++) {
+                if (tokens[i].token_prefix === prefix && !tokens[i].revoked_at) {
+                    del("/api/v1/auth/api-tokens/" + tokens[i].id, null, function () {
+                        api.info(qsTr("Signed out and the token revoked"))
+                        onDone()
+                    }, notRevoked)
+                    return
+                }
+            }
+            notRevoked()
+        }, notRevoked)
     }
 
     // --- Shared household data ----------------------------------------

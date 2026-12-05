@@ -5,6 +5,8 @@
 - Require https outside the local network; pin self-signed certificates.
 - Show server text as plain text; open only web and mail links.
 - Translate Yuvomi's German seed categories and pantry locations.
+- Signing out with an API token revokes it on the server when allowed.
+- Show events that run from midnight to midnight as all-day.
 - Rename to YuvoFish (harbour-yuvofish).
 
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-1

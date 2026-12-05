@@ -59,6 +59,10 @@ For a server on your own network with a self-signed certificate, switch on
   different certificate later is refused.
 - Server text is shown as plain text (no HTML), and only `http(s)://` and
   `mailto:` links from records are opened.
+- **Signing out with an API token revokes it** on the server when the token may
+  do so (an administrator token); otherwise the app says to revoke it in the
+  web app.
+- These protections are checked on a device by `tools/nettest` (23 checks).
 - Downloads (attachments, database backups) go to `~/Downloads`, where other
   apps can read them; delete backups you no longer need.
 
@@ -111,6 +115,18 @@ phone's QML engine rejects, and components used without `import "../components"`
 installed app with the device's own Qt and Silica. Build it in the SDK target
 (`sb2 qmake && sb2 make`), copy it to the phone and run
 `/tmp/qmlcheck /usr/share/harbour-yuvofish/qml` as `defaultuser`.
+
+`tools/nettest/` checks on a real device where credentials go, using the app's
+own network code: `server.py` runs a test server (https with a self-signed
+certificate as "your" server, http on another port as "another host"), and
+`nettest` checks that the token, cookies and CSRF token reach only the own
+server, that http is refused outside the local network, that a self-signed
+certificate is refused unless allowed and then pinned, and that a different
+certificate later is refused. Build it in the SDK target like qmlcheck, start
+`server.py --cert a` (reachable from the phone as localhost:18443 and
+127.0.0.1:18445, for example through `ssh -R`), run
+`HOME=/tmp/nettest-home ./nettest phase1`, restart the server with `--cert b`
+and run `phase2`.
 
 ```bash
 python3 tools/i18n.py extract es

@@ -651,5 +651,7 @@
 "Memory only, until the app closes": "Solo en memoria, hasta cerrar la app",
 "This is not a valid address": "No es una dirección válida",
 "The address must start with https://": "La dirección debe empezar por https://",
-"Over the internet the address must use https://; with http:// your password and token would travel unencrypted": "Por internet la dirección debe usar https://; con http:// tu contraseña y tu token viajarían sin cifrar"
+"Over the internet the address must use https://; with http:// your password and token would travel unencrypted": "Por internet la dirección debe usar https://; con http:// tu contraseña y tu token viajarían sin cifrar",
+"Signed out here, but the token could not be revoked: revoke it in the Yuvomi web app (Settings → API tokens).": "Sesión cerrada en el teléfono, pero el token no se pudo revocar: revócalo en la web de Yuvomi (Ajustes → Tokens de API).",
+"Signed out and the token revoked": "Sesión cerrada y token revocado"
 }

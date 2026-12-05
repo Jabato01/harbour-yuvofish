@@ -57,6 +57,14 @@
         <source>The token was refused</source>
         <translation>El token fue rechazado</translation>
     </message>
+    <message>
+        <source>Signed out here, but the token could not be revoked: revoke it in the Yuvomi web app (Settings → API tokens).</source>
+        <translation>Sesión cerrada en el teléfono, pero el token no se pudo revocar: revócalo en la web de Yuvomi (Ajustes → Tokens de API).</translation>
+    </message>
+    <message>
+        <source>Signed out and the token revoked</source>
+        <translation>Sesión cerrada y token revocado</translation>
+    </message>
 </context>
 <context>
     <name>ApiExplorerPage</name>

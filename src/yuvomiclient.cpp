@@ -68,11 +68,13 @@ void YuvomiClient::configure(const QString &serverUrl, bool ignoreSslErrors)
         url.prepend(QStringLiteral("https://"));
     while (url.endsWith(QLatin1Char('/')))
         url.chop(1);
-    if (url != m_server) {
+    const bool serverChanged = url != m_server;
+    if (serverChanged) {
         clearCredentials();
         m_server = url;
     }
-    if (ignoreSslErrors != m_ignoreSsl || !ignoreSslErrors)
+    // A pinned certificate belongs to one server and one choice of the switch.
+    if (serverChanged || ignoreSslErrors != m_ignoreSsl || !ignoreSslErrors)
         m_settings.remove(QStringLiteral("server/pinnedCertificate"));
     m_ignoreSsl = ignoreSslErrors;
     m_settings.setValue(QStringLiteral("server/url"), m_server);

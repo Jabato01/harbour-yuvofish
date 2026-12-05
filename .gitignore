@@ -17,3 +17,9 @@ tools/qmlcheck/*.o
 tools/qmlcheck/moc_*
 tools/qmlcheck/*.moc
 tools/qmlcheck/Makefile
+tools/nettest/nettest
+tools/nettest/*.o
+tools/nettest/moc_*
+tools/nettest/*.moc
+tools/nettest/Makefile
+tools/nettest/certs/

@@ -50,6 +50,8 @@ public:
     Q_INVOKABLE void setCsrfToken(const QString &token);
     /* Forgets cookies, CSRF token and bearer. */
     Q_INVOKABLE void clearCredentials();
+    /* The first 12 characters of the bearer: how the server lists a token. Not secret. */
+    Q_INVOKABLE QString bearerPrefix() const { return QString::fromUtf8(m_bearer.left(12)); }
 
     Q_INVOKABLE int request(const QString &method, const QString &path,
                             const QString &jsonBody, const QJSValue &callback);
