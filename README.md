@@ -27,6 +27,8 @@ the self-hosted family planner.
 - **Account**: profile, password, two-factor authentication.
 - **API explorer**: every one of the server's ~676 operations can be called from
   the app, so nothing the server offers is out of reach.
+- Home screen you can arrange: show, hide and reorder its sections and modules
+  (pencil in its header).
 - Global search, cover with upcoming events and open tasks, English and Spanish.
 
 Modules switched off in the household's preferences are hidden.

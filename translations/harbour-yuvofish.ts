@@ -597,6 +597,61 @@
     </message>
 </context>
 <context>
+    <name>HomeEditPage</name>
+    <message>
+        <source>Coming up</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Urgent tasks</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Today's meals</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Shopping</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Birthdays</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restore the default layout</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Restoring</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit home screen</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switch sections on or off and move them with the arrows. This layout is kept on this phone only.</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Switched off on the server: not shown</source>
+        <translation type="unfinished"></translation>
+    </message>
+</context>
+<context>
     <name>IngredientsEditor</name>
     <message>
         <source>Ingredients</source>
@@ -760,6 +815,10 @@
     <name>MainPage</name>
     <message>
         <source>Settings</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit home screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
@@ -3298,6 +3357,10 @@
     </message>
     <message>
         <source>This app</source>
+        <translation type="unfinished"></translation>
+    </message>
+    <message>
+        <source>Edit home screen</source>
         <translation type="unfinished"></translation>
     </message>
     <message>

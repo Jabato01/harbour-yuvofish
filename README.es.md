@@ -30,6 +30,8 @@ el organizador familiar autoalojado.
 - **Cuenta**: perfil, contraseña, verificación en dos pasos.
 - **Explorador de la API**: cualquiera de las ~676 operaciones del servidor se puede
   llamar desde la app, así que nada de lo que ofrece el servidor queda fuera de alcance.
+- Pantalla de inicio a tu gusto: muestra, oculta y reordena sus secciones y
+  módulos (lápiz en su cabecera).
 - Búsqueda global, portada con próximos eventos y tareas pendientes, inglés y castellano.
 
 Los módulos desactivados en las preferencias del hogar no se muestran.

@@ -603,6 +603,61 @@
     </message>
 </context>
 <context>
+    <name>HomeEditPage</name>
+    <message>
+        <source>Coming up</source>
+        <translation>Próximamente</translation>
+    </message>
+    <message>
+        <source>Urgent tasks</source>
+        <translation>Tareas urgentes</translation>
+    </message>
+    <message>
+        <source>Today's meals</source>
+        <translation>Comidas de hoy</translation>
+    </message>
+    <message>
+        <source>Shopping</source>
+        <translation>Compra</translation>
+    </message>
+    <message>
+        <source>Birthdays</source>
+        <translation>Cumpleaños</translation>
+    </message>
+    <message>
+        <source>Modules</source>
+        <translation>Módulos</translation>
+    </message>
+    <message>
+        <source>Restore the default layout</source>
+        <translation>Restablecer la disposición de fábrica</translation>
+    </message>
+    <message>
+        <source>Restoring</source>
+        <translation>Restableciendo</translation>
+    </message>
+    <message>
+        <source>Edit home screen</source>
+        <translation>Editar pantalla de inicio</translation>
+    </message>
+    <message>
+        <source>Switch sections on or off and move them with the arrows. This layout is kept on this phone only.</source>
+        <translation>Activa o desactiva las secciones y muévelas con las flechas. Esta disposición se guarda solo en este teléfono.</translation>
+    </message>
+    <message>
+        <source>Sections</source>
+        <translation>Secciones</translation>
+    </message>
+    <message>
+        <source>Always shown</source>
+        <translation>Siempre visible</translation>
+    </message>
+    <message>
+        <source>Switched off on the server: not shown</source>
+        <translation>Desactivado en el servidor: no se muestra</translation>
+    </message>
+</context>
+<context>
     <name>IngredientsEditor</name>
     <message>
         <source>Ingredients</source>
@@ -767,6 +822,10 @@
     <message>
         <source>Settings</source>
         <translation>Ajustes</translation>
+    </message>
+    <message>
+        <source>Edit home screen</source>
+        <translation>Editar pantalla de inicio</translation>
     </message>
     <message>
         <source>My account</source>
@@ -3332,6 +3391,10 @@
     <message>
         <source>This app</source>
         <translation>Esta app</translation>
+    </message>
+    <message>
+        <source>Edit home screen</source>
+        <translation>Editar pantalla de inicio</translation>
     </message>
     <message>
         <source>Hide items in the basket</source>

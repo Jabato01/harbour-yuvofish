@@ -755,5 +755,12 @@
 "°F": "°F",
 "h": "h",
 "Every how many (1 = each time)": "Cada cuántos (1 = cada vez)",
-"Subcategory (empty: the default)": "Subcategoría (vacía: la predeterminada)"
+"Subcategory (empty: the default)": "Subcategoría (vacía: la predeterminada)",
+"Restore the default layout": "Restablecer la disposición de fábrica",
+"Restoring": "Restableciendo",
+"Edit home screen": "Editar pantalla de inicio",
+"Switch sections on or off and move them with the arrows. This layout is kept on this phone only.": "Activa o desactiva las secciones y muévelas con las flechas. Esta disposición se guarda solo en este teléfono.",
+"Sections": "Secciones",
+"Always shown": "Siempre visible",
+"Switched off on the server: not shown": "Desactivado en el servidor: no se muestra"
 }

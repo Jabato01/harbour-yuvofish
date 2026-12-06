@@ -1,3 +1,8 @@
+* Sun Dec 06 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-6
+- Edit the home screen (pencil in its header, or Settings): show or hide the
+  "today" sections and the modules, and move them up or down. The layout is
+  kept on the phone; modules switched off on the server stay hidden.
+
 * Sat Dec 05 2026 Jabato01 <125397292+Jabato01@users.noreply.github.com> - 0.1.0-5
 - Security: only the own server and local schemes are fetched; ftp:// and
   other network schemes from server data are blocked too.

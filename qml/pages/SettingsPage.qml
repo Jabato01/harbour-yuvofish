@@ -80,6 +80,15 @@ Page {
             }
 
             SectionHeader { text: qsTr("This app") }
+            BackgroundItem {
+                height: Theme.itemSizeSmall
+                Label {
+                    anchors { left: parent.left; leftMargin: Theme.horizontalPageMargin; verticalCenter: parent.verticalCenter }
+                    text: qsTr("Edit home screen")
+                    color: parent.highlighted ? Theme.highlightColor : Theme.primaryColor
+                }
+                onClicked: pageStack.push(Qt.resolvedUrl("HomeEditPage.qml"))
+            }
             TextSwitch {
                 text: qsTr("Hide items in the basket")
                 description: qsTr("On shopping lists, hide what is already ticked off.")
